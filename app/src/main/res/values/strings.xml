@@ -1,0 +1,149 @@
+<resources>
+    <string name="app_name">RayanBluetooth2</string>
+	
+	   <string name="digit_0">0<small>+</small></string>
+    <string name="digit_1">1</string>
+    <string name="digit_2">2</string>
+    <string name="digit_3">3</string>
+    <string name="digit_4">4</string>
+    <string name="digit_5">5</string>
+    <string name="digit_6">6</string>
+    <string name="digit_7">7</string>
+    <string name="digit_8">8</string>
+    <string name="digit_9">9</string>
+    <string name="digit_x0">*</string>
+    <string name="digit_x1">#</string>
+    <string name="device_name">Device Name</string>
+    <string name="pin">pin</string>
+    <string name="auto_connect">Auto connect</string>
+    <string name="auto_answer">Auto answer</string>
+    <string name="bluetooth_data_service">Bluetooth data service</string>
+    <string name="alert_dialog_ok">OK</string>
+    <string name="alert_dialog_cancel">Cancel</string>
+    <string name="alert_dialog_obd">OBD</string>
+    <string name="remove_call_records">Delete all call records</string>
+    <string name="download_pb_phone">Download the phone book</string>
+    <string name="download_pb_sim">Download the SIM phone book</string>
+    <string name="download_pb_sim_phone">Download the phone + SIM phone book</string>
+    <string name="remove_pb_phone">Delete the phone book</string>
+    <string name="remove_pb_sim">Delete the SIM phone book</string>
+    <string name="remove_pair">Delete all pair records</string>
+    <string name="record">Records</string>
+    <string name="total">Total:</string>
+    <string name="pair_s">Pair success</string>
+    <string name="pair_f">Pair failed</string>
+    <string name="up_s">Update success</string>
+    <string name="up_f">Update fail, error code:</string>
+    <string name="sync_contacts">Sync to Contacts</string>
+    <string name="unknown">Unknown</string>
+    <string name="remove_calllog">Delete all call records</string>
+
+    <string name="contact_download_path">Contact download path</string>
+    <string name="mobile_phone">Mobile phone</string>
+    <string name="sim">SIM</string>
+    <string name="mobile_phone_sim">Mobile phone+SIM</string>
+    <string name="info_go">GO</string>
+    <string name="info_text">System uses two independent Bluetooth chips, one Bluetooth for clear Bluetooth calls and high-fidelity A2DP, another Bluetooth connect to an external Bluetooth OBD device to view car engine information, connect to Bluetooth TMPS devices to view tire pressure information, and also Use "Bluetooth Network Sharing" to realize two-way network sharing between mobile phones and vehicles (requires to open the mobile phone "Bluetooth Network Sharing").</string>
+
+    <string name="letter_1">A</string>
+    <string name="letter_2">B</string>
+    <string name="letter_3">C</string>
+    <string name="letter_4">D</string>
+    <string name="letter_5">E</string>
+    <string name="letter_6">F</string>
+    <string name="letter_7">G</string>
+    <string name="letter_8">H</string>
+    <string name="letter_9">I</string>
+    <string name="letter_10">J</string>
+    <string name="letter_11">K</string>
+    <string name="letter_12">L</string>
+    <string name="letter_13">M</string>
+    <string name="letter_14">N</string>
+    <string name="letter_15">O</string>
+    <string name="letter_16">P</string>
+    <string name="letter_17">Q</string>
+    <string name="letter_18">R</string>
+    <string name="letter_19">S</string>
+    <string name="letter_20">T</string>
+    <string name="letter_21">U</string>
+    <string name="letter_22">V</string>
+    <string name="letter_23">W</string>
+    <string name="letter_24">X</string>
+    <string name="letter_25">Y</string>
+    <string name="letter_26">Z</string>
+    <string name="letter_27">#</string>
+
+    <string name="pairing">pairing…</string>
+    <string name="connecting">connecting…</string>
+
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="bt_update">BT update</string>
+    <string name="Bluetooth_upgrade">Bluetooth upgrade</string>
+    <string name="bt_update_no_file">Upgrade file not found</string>
+    <string name="whether_to_upgrade">Whether to upgrade</string>
+    <string name="name_search">Name Search</string>
+
+    <string name="dial">Dial</string>
+    <string name="calllog">Call Record</string>
+    <string name="phone_book">Phone Book</string>
+    <string name="a2dp">Bluetooth Music</string>
+    <string name="pair">Link</string>
+    <string name="setting">Settings</string>
+    <string name="call_state1">Dialing...</string>
+    <string name="call_state2">Incoming...</string>
+    <string name="call_state3">Calling...</string>
+    <string name="input_tip1">Input search</string>
+    <string name="bluetooth">Bluetooth</string>
+
+<!--    //TW11-->
+    <string name="phonebook">Phone Book</string>
+    <string name="setting_pair">Pair</string>
+    <string name="setting_search">Search</string>
+    <string name="setting_connecting">Connected</string>
+    <string name="setting_delete">Delete</string>
+    <string name="app_name_a2dp">Bluetooth Music</string>
+    <string name="bt_spk_gain">Volume gain</string>
+    <string name="bt_mic_gain">Microphone gain</string>
+
+    <string name="upgrade_loading">loading... </string>
+
+    <string name="bt_dialog_close">Close</string>
+    <string name="bt_dialog_open">Open</string>
+    
+    <string name="bt_gain_low">Low</string>
+    <string name="bt_gain_normal">Medium</string>
+    <string name="bt_gain_large">High</string>
+    <string name="bt_gain_max">Max</string>
+    <string name="remove">Remove</string>
+
+    <string name="bt_disabled">Please open BT</string>
+    <string name="sim_book">SIM</string>
+    <string name="dialing">Dialing …</string>
+    <string name="in_the_call">In the call …</string>
+    <string name="in_the_caller">In the caller …</string>
+    <string name="recent">Recent Calls</string>
+    <string name="contacts">Contacts</string>
+    <string name="history_call">Call History</string>
+    <string name="change_wallpaper">Change Wallpaper</string>
+    <string name="about_bluetooth_info_unknown">"Bluetooth information: unknown"</string>
+    <string name="mic_select">"Microphone selection"</string>
+    <string name="front_mic">"Front"</string>
+    <string name="rear_mic">"Rear"</string>
+    <string name="ensure_has_rear_mic">"Please confirm if there is a back microphone"</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="state_off">Off</string>
+    <string name="state_on">On</string>
+    <string name="output_car">Car</string>
+    <string name="music">Music</string>
+    <string name="output_phone">Phone</string>
+    <string name="searching_btdevice">Searching for device ...</string>
+    <string name="Connect">Connect</string>
+    <string name="Disconnect">Disconnect</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="download_pb_phone_title">دانلود دفترچه تلفن</string>
+
+</resources>

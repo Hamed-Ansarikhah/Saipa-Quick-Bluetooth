@@ -1,0 +1,33 @@
+android_library {
+
+    name: "XTDimension-bp",
+
+    resource_dirs: [
+        "src/main/res",
+    ],
+
+    manifest: "src/main/AndroidManifest.xml",
+
+
+    optimize: {
+        enabled: true,
+        obfuscate: true,
+		proguard_flags_files: ["proguard.flags", "../proguard-rules.pro"],
+    },
+
+    dex_preopt: {
+        enabled: false,
+    },
+
+    aaptflags: [
+        "--auto-add-overlay",
+    ],
+
+    min_sdk_version: "14",
+
+    dxflags: ["--multi-dex"],
+
+    // platform_apis: true,
+    
+    java_version: "1.7",
+}

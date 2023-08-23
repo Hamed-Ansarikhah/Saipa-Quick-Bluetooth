@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bottom_item_height">72dp</dimen>
+    <dimen name="bottom_item_text_padding">12dp</dimen>
+
+    <dimen name="img_data_service_height">218dp</dimen>
+
+    <dimen name="a2dp_default_album_size">212dp</dimen>
+    <dimen name="a2dp_album_margin_left">64dp</dimen>
+    <dimen name="a2dp_prev_next_size">90dp</dimen>
+    <dimen name="a2dp_btn_pp_size">90dp</dimen>
+    <dimen name="a2dp_btn_pp_marginLeft">104dp</dimen>
+    <dimen name="a2dp_btn_pp_marginRight">104dp</dimen>
+    <dimen name="a2dp_music_title_text_size">24dp</dimen>
+    <dimen name="a2dp_music_artist_text_size">20dp</dimen>
+    <dimen name="a2dp_change_wallpaper_btn_size">124dp</dimen>
+    <dimen name="a2dp_change_wallpaper_btn_margin_right">30dp</dimen>
+
+    <dimen name="general_btn_width">172dip</dimen>
+    <dimen name="general_btn_height">64dip</dimen>
+
+    <dimen name="dial_number_layout_height">68dip</dimen>
+    <dimen name="dial_delete_btn_width">112dp</dimen>
+
+    <dimen name="search_layout_height">72dp</dimen>
+    <dimen name="search_delete_btn_size">174dp</dimen>
+
+    <dimen name="call_records_item_height">72dp</dimen>
+    <dimen name="call_records_item_text_size">24dp</dimen>
+
+    <dimen name="contacts_list_item_height">72dp</dimen>
+    <dimen name="contacts_list_item_text_size">24dp</dimen>
+
+    <dimen name="device_list_item_height">72dp</dimen>
+    <dimen name="device_list_item_text_size">24dp</dimen>
+
+    <dimen name="settings_list_item_height">72dp</dimen>
+    <dimen name="settings_list_item_text_size">24dp</dimen>
+
+    <dimen name="calling_view_width">@dimen/tw_dp_w980</dimen>
+    <dimen name="calling_view_height">@dimen/tw_dp_w252</dimen>
+
+    <dimen name="incoming_view_width">@dimen/tw_dp_w642</dimen>
+    <dimen name="incoming_view_height">@dimen/tw_dp_w150</dimen>
+    <dimen name="f2_txt_size1">28sp</dimen>
+    <dimen name="f2_txt_size2">24sp</dimen>
+    <dimen name="f2_txt_size3">32sp</dimen>
+
+    <dimen name="fragment_pair2_margin">16dp</dimen>
+    <dimen name="f2_txt_size1_small">16sp</dimen>
+    <dimen name="fragment_dial2_margin">10dp</dimen>
+    <dimen name="fragment_dial2_margin2">10dp</dimen>
+    <dimen name="fragment_dial2_margin3">10dp</dimen>
+    <dimen name="fragment_dial2_margin4">10dp</dimen>
+    <dimen name="fragment_dial2_margin5">25dp</dimen>
+    <dimen name="statusbar_height">65dp</dimen>
+
+</resources>

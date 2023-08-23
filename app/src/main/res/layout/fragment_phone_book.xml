@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/tl_layout"
+        android:layout_width="@dimen/tw_dp_w227"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/tw_dp_w16"
+        android:layout_marginTop="@dimen/tw_dp_h8"
+        android:layout_marginEnd="@dimen/tw_dp_w8"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/iv_contact_list"
+            style="@style/general_btn_style"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/pb_phone" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_collect_list"
+            style="@style/general_btn_style"
+            android:src="@drawable/pb_favorite" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_download"
+            style="@style/general_btn_style"
+            android:src="@drawable/download" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_delete_contact"
+            style="@style/general_btn_style"
+            android:layout_marginBottom="0dp"
+            android:src="@drawable/remove" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/tw_dp_w8"
+        android:layout_marginTop="@dimen/tw_dp_h8"
+        android:layout_marginEnd="@dimen/tw_dp_w16"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/rl_search"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h72"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/edit_query"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="@dimen/tw_dp_w1"
+                android:layout_marginRight="@dimen/tw_dp_w1"
+                android:background="@drawable/shape_search_contact"
+                android:gravity="center"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/color_black"
+                android:textSize="@dimen/tw_dp_h30"
+                android:visibility="visible" />
+
+            <ImageView
+                android:id="@+id/iv_back_delete"
+                android:layout_width="@dimen/tw_dp_w174"
+                android:layout_height="match_parent"
+                android:layout_alignParentRight="true"
+                android:scaleType="centerInside"
+                android:src="@drawable/btn_delete"
+                android:visibility="gone" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_contact"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/t_list_bg"
+                android:paddingTop="@dimen/tw_dp_h8"
+                android:paddingBottom="@dimen/tw_dp_h8"
+                android:layout_toLeftOf="@+id/view_letter_index">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+            <com.tw.bt.widget.IndexLetter
+                android:id="@+id/view_letter_index"
+                android:layout_width="@dimen/tw_dp_w32"
+                android:layout_height="match_parent"
+                android:layout_marginTop="@dimen/tw_dp_h4"
+                android:layout_alignParentRight="true"
+                />
+        </RelativeLayout>
+
+        <ProgressBar
+            android:id="@+id/pb_load"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="@dimen/tw_dp_w64"
+            android:layout_height="@dimen/tw_dp_h64"
+            android:layout_marginBottom="@dimen/tw_dp_h4"
+            android:visibility="gone" />
+    </LinearLayout>
+
+
+</LinearLayout>

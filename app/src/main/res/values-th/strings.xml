@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="app_name">"บลูทู ธ"</string>
+    <string name="device_name">"ชื่ออุปกรณ์"</string>
+    <string name="pin">"รหัส PIN"</string>
+    <string name="auto_connect">"การเชื่อมต่อโดยอัตโนมัติ"</string>
+    <string name="auto_answer">"คำตอบอัตโนมัติ"</string>
+    <string name="bluetooth_data_service">บริการข้อมูล Bluetooth</string>
+    <string name="alert_dialog_ok">"ตกลง"</string>
+    <string name="alert_dialog_cancel">"ยกเลิก"</string>
+    <string name="download_pb_phone">"ดาวน์โหลดสมุดโทรศัพท์"</string>
+    <string name="download_pb_sim">"ดาวน์โหลดซิมการ์ดสมุดโทรศัพท์"</string>
+    <string name="download_pb_sim_phone">"ดาวน์โหลดสมุดโทรศัพท์ + ดาวน์โหลดซิมการ์ดสมุดโทรศัพท์"</string>
+    <string name="remove_pb_phone">"ลบสมุดโทรศัพท์"</string>
+    <string name="remove_pb_sim">"ลบสมุดซิมการ์ด"</string>
+    <string name="remove_pair">"ลบระเบียนที่จับคู่ทั้งหมด"</string>
+    <string name="record">"Record"</string>
+    <string name="total">"ทั้งหมด:"</string>
+    <string name="pair_s">"จับคู่สำเร็จ"</string>
+    <string name="pair_f">"การจับคู่ล้มเหลว"</string>
+    <string name="up_s">"อัพเกรดสำเร็จ"</string>
+    <string name="sync_contacts">"ซิงโครไนซ์ไปยังสมุดที่อยู่"</string>
+    <string name="unknown">"ไม่รู้จัก"</string>
+    <string name="remove_calllog">"ลบบันทึกการโทรทั้งหมด"</string>
+    <string name="contact_download_path"> ติดต่อเส้นทางการดาวน์โหลด </string>
+    <string name="mobile_phone"> โทรศัพท์มือถือ </string>
+    <string name="sim"> ซิม </string>
+    <string name="mobile_phone_sim"> โทรศัพท์มือถือ + ซิม </string>
+    <string name="info_go">ไป</string>
+    <string name="info_text">ระบบใช้ชิปบลูทู ธ ที่เป็นอิสระสองตัวหนึ่งบลูทู ธ สำหรับการโทรผ่านบลูทู ธ ที่ชัดเจนและ A2DP ความเที่ยงตรงสูงบลูทู ธ อื่นเชื่อมต่อกับอุปกรณ์ OBD ภายนอกบลูทู ธ Network Sharing "ตระหนักถึงการแบ่งปันเครือข่ายสองทางระหว่างโทรศัพท์มือถือและยานพาหนะ (ต้องเปิดโทรศัพท์มือถือ" Bluetooth Network Sharing ")</string>
+    <string name="app_name_a2dp">เพลงบลูทู ธ</string>
+    <string name="bt_dialog_close">"ปิด"</string>
+    <string name="bt_dialog_open">"เปิด"</string>
+    <string name="sim_book">"SIM"</string>
+    <string name="dialing">กำลังโทร …</string>
+    <string name="in_the_call">ในการโทร …</string>
+    <string name="in_the_caller">ในผู้โทร …</string>
+    <string name="recent">"การโทรล่าสุด"</string>
+    <string name="contacts">"ผู้ติดต่อ"</string>
+    <string name="change_wallpaper">"เปลี่ยนวอลเปเปอร์"</string>
+    <string name="mic_select">การเลือกไมโครโฟน</string>
+    <string name="front_mic">ด้านหน้า</string>
+    <string name="rear_mic">หลัง</string>
+    <string name="ensure_has_rear_mic">โปรดยืนยันว่ามีไมโครโฟนด้านหลังหรือไม่</string>
+</resources>

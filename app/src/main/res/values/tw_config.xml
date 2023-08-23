@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--使用收藏功能代替SIM卡联系人-->
+    <bool name="show_favorite_list">true</bool>
+
+    <!--联系人列表显示快速滑动条-->
+    <bool name="show_fast_scroll_view">false</bool>
+
+    <!--全屏缩小模式的分屏-->
+    <bool name="show_zoom_mode_split">true</bool>
+
+    <!--默认蓝牙名称-->
+    <string name="default_device_name">""</string>
+
+    <!--默认蓝牙Pin码-->
+    <string name="default_device_pin">""</string>
+
+    <!--麦克风增益-->
+    <bool name="show_mic_gain">true</bool>
+
+    <!--音量增益-->
+    <bool name="show_spk_gain">true</bool>
+</resources>
