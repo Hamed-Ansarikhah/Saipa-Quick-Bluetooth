@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/tl_layout"
+            android:layout_width="@dimen/tw_dp_w227"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/tw_dp_w16"
+            android:layout_marginEnd="@dimen/tw_dp_w8"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/tw_dp_h8"
+            android:paddingBottom="@dimen/tw_dp_h8">
+
+            <ImageView
+                android:id="@+id/iv_pair_list"
+                style="@style/general_btn_style"
+                android:layout_marginTop="0dp"
+                android:src="@drawable/paired" />
+
+            <View style="@style/place_holder" />
+
+            <ImageView
+                android:id="@+id/iv_search_list"
+                style="@style/general_btn_style"
+                android:src="@drawable/search" />
+
+            <View style="@style/place_holder" />
+
+            <ImageView
+                android:id="@+id/iv_disconnect"
+                style="@style/general_btn_style"
+                android:src="@drawable/disconnect" />
+
+            <View style="@style/place_holder" />
+
+            <ImageView
+                android:id="@+id/iv_delete_device"
+                style="@style/general_btn_style"
+                android:layout_marginBottom="0dp"
+                android:src="@drawable/remove" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_device"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/tw_dp_w8"
+            android:layout_marginTop="@dimen/tw_dp_h8"
+            android:layout_marginEnd="@dimen/tw_dp_h16"
+            android:background="@drawable/t_list_bg" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/pb_search"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="@dimen/tw_dp_w87"
+        android:layout_height="@dimen/tw_dp_h87"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/tw_dp_h4"
+        android:visibility="gone" />
+
+
+</RelativeLayout>

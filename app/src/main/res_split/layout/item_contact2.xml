@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/contact_container"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:background="@drawable/selector_btn3"
+
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
+    android:gravity="center_vertical">
+
+
+        <TextView
+            android:id="@+id/tv_contact_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/tw_dp_w20"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:gravity="center"
+            android:textAlignment="gravity"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/tw_dp_h32" />
+
+        <com.tw.bt.utils.FontTextView
+            android:id="@+id/tv_contact_number"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="@dimen/tw_dp_w20"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textAlignment="gravity"
+            android:maxLines="1"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/tw_dp_h32" />
+
+
+
+</LinearLayout>

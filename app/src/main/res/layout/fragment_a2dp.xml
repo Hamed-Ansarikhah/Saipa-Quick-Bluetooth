@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/tw_dp_h32"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_song"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="@dimen/tw_dp_w30"
+            android:layout_marginRight="@dimen/tw_dp_w30"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:gravity="center"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:textColor="#ffffff"
+            android:textSize="@dimen/tw_dp_h40">
+
+            <requestFocus
+                android:duplicateParentState="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true" />
+        </TextView>
+
+        <TextView
+            android:id="@+id/tv_artist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="@dimen/tw_dp_w30"
+            android:layout_marginTop="@dimen/tw_dp_h16"
+            android:layout_marginRight="@dimen/tw_dp_w30"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:gravity="center"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:textColor="#ffffff"
+            android:textSize="@dimen/tw_dp_h36">
+
+            <requestFocus
+                android:duplicateParentState="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true" />
+        </TextView>
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/tr_a2dp_id3"
+        android:layout_width="@dimen/tw_dp_w758"
+        android:layout_height="@dimen/tw_dp_h362"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/tr_a2dp_bg"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tw_dp_h64"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+
+            <LinearLayout
+                android:id="@+id/ll_bt_music_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iv_prev"
+                    android:layout_width="@dimen/tw_dp_w152"
+                    android:layout_height="@dimen/tw_dp_h132"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/btn_prev" />
+
+                <ImageView
+                    android:id="@+id/iv_pp"
+                    android:layout_width="@dimen/tw_dp_w152"
+                    android:layout_height="@dimen/tw_dp_h132"
+                    android:layout_marginLeft="@dimen/tw_dp_w72"
+                    android:layout_marginRight="@dimen/tw_dp_w72"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/btn_pp" />
+
+                <ImageView
+                    android:id="@+id/iv_next"
+                    android:layout_width="@dimen/tw_dp_w152"
+                    android:layout_height="@dimen/tw_dp_h132"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/btn_next" />
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+
+</LinearLayout>

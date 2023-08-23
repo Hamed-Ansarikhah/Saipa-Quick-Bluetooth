@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer-array name="calling">
+        <item>@dimen/tw_dp_w780</item>
+        <item>@dimen/tw_dp_h252</item>
+    </integer-array>
+
+    <integer-array name="incoming">
+        <item>@dimen/tw_dp_w780</item>
+        <item>@dimen/tw_dp_h252</item>
+    </integer-array>
+	
+	    <string-array name="bt_auto_array">
+        <item>@string/bt_dialog_close</item>
+        <item>@string/bt_dialog_open</item>
+    </string-array>
+
+    <string-array name="bt_mic_gain_entries">
+        <item>@string/bt_gain_low</item>
+        <item>@string/bt_gain_normal</item>
+        <item>@string/bt_gain_large</item>
+        <item>@string/bt_gain_max</item>
+    </string-array>
+
+    <integer-array name="bt_mic_gain_values">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>7</item>
+    </integer-array>
+
+    <string-array name="bt_spk_gain_entries">
+        <item>@string/bt_gain_low</item>
+        <item>@string/bt_gain_normal</item>
+        <item>@string/bt_gain_large</item>
+        <item>@string/bt_gain_max</item>
+    </string-array>
+
+    <integer-array name="bt_spk_gain_values">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>7</item>
+    </integer-array>
+
+    <string-array name="bt_mic_select_entries">
+        <item>@string/front_mic</item>
+        <item>@string/rear_mic</item>
+    </string-array>
+
+    <integer-array name="bt_mic_select_values">
+        <item>1</item>
+        <item>2</item>
+    </integer-array>
+	
+    <string-array name="auto_array">
+        <item>@string/bt_dialog_close</item>
+        <item>@string/bt_dialog_open</item>
+    </string-array>
+</resources>

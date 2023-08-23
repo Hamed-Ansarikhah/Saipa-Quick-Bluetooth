@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="app_name">"Bluetooth"</string>
+    <string name="device_name">"Apparaatnaam"</string>
+    <string name="pin">"PIN-code"</string>
+    <string name="auto_connect">"Automatische verbinding"</string>
+    <string name="auto_answer">"Automatisch antwoord"</string>
+    <string name="bluetooth_data_service">Bluetooth-gegevensservice</string>
+    <string name="alert_dialog_ok">"OK"</string>
+    <string name="alert_dialog_cancel">"Annuleren"</string>
+    <string name="download_pb_phone">"Download telefoonboek"</string>
+    <string name="download_pb_sim">"Download SIM-kaart telefoonboek"</string>
+    <string name="download_pb_sim_phone">"Download telefoonboek + SIM-kaart telefoonboek"</string>
+    <string name="remove_pb_phone">"Verwijder telefoonboek"</string>
+    <string name="remove_pb_sim">"Verwijder het SIM-kaartboek"</string>
+    <string name="remove_pair">"Verwijder alle gepaarde records"</string>
+    <string name="record">"Record"</string>
+    <string name="total">"Totaal:"</string>
+    <string name="pair_s">"Succesvol koppelen"</string>
+    <string name="pair_f">"Pairing mislukt"</string>
+    <string name="up_s">"Upgrade succesvol"</string>
+    <string name="sync_contacts">"Sync naar adresboek"</string>
+    <string name="unknown">"Onbekend"</string>
+    <string name="remove_calllog">"Verwijder alle call records"</string>
+    <string name="contact_download_path">Neem contact op met het downloadpad</string>
+    <string name="mobile_phone">Mobiele telefoon</string>
+    <string name="sim">SIM</string>
+    <string name="mobile_phone_sim">Mobiele telefoon + SIM</string>
+    <string name="info_go">Gaan</string>
+    <string name="info_text">"Systeem maakt gebruik van twee onafhankelijke Bluetooth-chips, één Bluetooth voor duidelijke Bluetooth-oproepen en high-fidelity A2DP, een andere Bluetooth-verbinding met een extern Bluetooth OBD-apparaat om informatie over de motor van de auto te bekijken, verbinding te maken met Bluetooth TMPS-apparaten om de bandenspanningsinformatie te bekijken en gebruik ook "Bluetooth-netwerk delen" om tweeweg-netwerkdeling tussen mobiele telefoons en voertuigen te realiseren (vereist om de mobiele telefoon "Bluetooth-netwerk delen" te openen)."</string>
+    <string name="app_name_a2dp">Bluetooth Music</string>
+    <string name="bt_dialog_close">"Close"</string>
+    <string name="bt_dialog_open">"Open"</string>
+    <string name="sim_book">"SIM"</string>
+    <string name="dialing">Kiezen …</string>
+    <string name="in_the_call">In het gesprek …</string>
+    <string name="in_the_caller">In de beller …</string>
+    <string name="recent">"Recente oproepen"</string>
+    <string name="contacts">"Contacten"</string>
+    <string name="change_wallpaper">"Verander achtergrond"</string>
+</resources>

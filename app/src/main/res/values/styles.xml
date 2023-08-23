@@ -1,0 +1,209 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="android:Theme.Black.NoTitleBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <!-- Customize your theme here. -->
+<!--        <item name="colorPrimary">@color/colorPrimary</item>-->
+<!--        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>-->
+<!--        <item name="colorAccent">@color/colorAccent</item>-->
+
+    </style>
+
+
+    <style name="bottom_btn_style">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">@dimen/tw_dp_h24</item>
+        <item name="android:button">@null</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <style name="dial_number_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">1dip</item>
+        <item name="android:background">@drawable/selector_btn_dial_numbers</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:onClick">onDigitClick</item>
+        <item name="android:textSize">@dimen/tw_dp_h40</item>
+        <item name="android:textColor">#ebebeb</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="dial_number_style2">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/selector_btn_dial_numbers</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:onClick">onDigitClick</item>
+        <item name="android:textSize">@dimen/tw_dp_h40</item>
+        <item name="android:textColor">#ebebeb</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:layout_marginRight">@dimen/fragment_dial2_margin</item>
+    </style>
+
+    <style name="dial_number_style_split" parent="@style/dial_number_style">
+        <item name="android:background">@drawable/tr_c_d_bg_split</item>
+        <item name="android:layout_width">@dimen/tw_dp_h72</item>
+        <item name="android:layout_height">@dimen/tw_dp_h72</item>
+    </style>
+
+    <style name="general_btn_style">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginBottom">@dimen/tw_dp_h12</item>
+        <item name="android:layout_marginTop">@dimen/tw_dp_h12</item>
+        <item name="android:background">@drawable/selector_btn_phonebook2</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+<!--    <item name="android:onClick">onTlClick</item>-->
+
+    <style name="general_btn_style0">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginBottom">@dimen/tw_dp_h12</item>
+        <item name="android:layout_marginTop">@dimen/tw_dp_h12</item>
+        <item name="android:background">@drawable/selector_btn_phonebook1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="btn_style1">
+        <item name="android:layout_width">90dp</item>
+        <item name="android:background">@drawable/selector_btn1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:onClick">onTlClick</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="btn_style2">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:background">@drawable/btn_5_3</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:textSize">@dimen/f2_txt_size1</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="btn_style3">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:onClick">onTlClick</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:textSize">@dimen/f2_txt_size1</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">bottom|center</item>
+        <item name="android:textAlignment">gravity</item>
+    </style>
+
+    <style name="contact_index_letter_style">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/btn_pb_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#ebebeb</item>
+        <item name="android:textSize">@dimen/tw_dp_h25</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="place_holder">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:visibility">invisible</item>
+    </style>
+
+    <style name="AlertDialogCustom" parent="android:Theme.Holo.Dialog">
+        <item name="android:textSize">@dimen/tw_dp_h24</item>
+    </style>
+
+    <style name="f2_txt_general">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/f2_txt_size1</item>
+    </style>
+
+    <style name="f2_txt_dial">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">center</item>
+
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/f2_txt_size2</item>
+
+    </style>
+
+    <style name="layout_dialer_setting">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/selector_btn_dialer_setting</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_marginTop">@dimen/fragment_dial2_margin4</item>
+        <item name="android:layout_marginRight">@dimen/fragment_dial2_margin4</item>
+        <item name="android:layout_marginLeft">@dimen/fragment_dial2_margin4</item>
+        <item name="android:paddingRight">@dimen/fragment_dial2_margin3</item>
+
+
+    </style>
+
+    <style name="btn_music_bluetooth_style">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">@dimen/tw_dp_h132</item>
+        <item name="android:background">@drawable/selector_btn_dialer_setting</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:layout_marginRight">@dimen/fragment_dial2_margin4</item>
+        <item name="android:padding">33dp</item>
+    </style>
+
+    <style name="layout_dialer_dial">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/selector_btn_dial</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:layout_marginRight">@dimen/fragment_dial2_margin2</item>
+        <item name="android:layout_marginLeft">@dimen/fragment_dial2_margin2</item>
+
+
+    </style>
+
+    <style name="dial_setting_img">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:layout_marginLeft">25dp</item>
+    </style>
+
+</resources>

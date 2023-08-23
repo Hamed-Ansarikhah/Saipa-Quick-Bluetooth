@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#020923"
+    android:layoutDirection="ltr"
+    android:paddingTop="@dimen/statusbar_height"
+
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:layout_marginBottom="5dp"
+        android:background="@drawable/b15"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/tl_layout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/tw_dp_w16"
+            android:layout_marginEnd="@dimen/tw_dp_w8"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/tw_dp_h8"
+            android:paddingBottom="@dimen/tw_dp_h8">
+
+            <RelativeLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+
+                >
+
+                <ImageView
+                    android:id="@+id/ic_title"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="7dp"
+                    android:layout_marginTop="14dp"
+                    android:src="@drawable/settings_1" />
+
+                <TextView
+                    style="@style/f2_txt_general"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="20dp"
+                    android:layout_toRightOf="@+id/ic_title"
+                    android:text="@string/bluetooth" />
+
+                <ImageView
+                    android:id="@+id/iv_closebt"
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:paddingVertical="23dp"
+                    android:src="@drawable/selector_close" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="28dp"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@+id/iv_closebt"
+                    android:background="@color/white" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/tw_dp_h8">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="@dimen/fragment_pair2_margin"
+                    android:layout_marginTop="0dp"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignBottom="@id/txt_devicepass"
+                        android:layout_alignParentLeft="true"
+                        android:layout_marginLeft="6dp"
+                        android:src="@drawable/unlock_2" />
+
+                    <ImageView
+                        android:id="@+id/iv_search_list"
+                        style="@style/btn_style1"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentRight="true"
+                        android:src="@drawable/ic_search" />
+
+                    <TextView
+                        android:id="@+id/txt_devicepass"
+                        style="@style/f2_txt_general"
+                        android:layout_alignParentTop="true"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginRight="15dp"
+                        android:gravity="center"
+                        android:text=""
+                        android:textAlignment="center" />
+
+
+                    <TextView
+                        android:id="@+id/txt_deviceuser"
+                        style="@style/f2_txt_general"
+                        android:layout_below="@+id/txt_devicepass"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginRight="15dp"
+                        android:layout_toLeftOf="@+id/iv_search_list"
+                        android:gravity="center"
+                        android:text=""
+                        android:textAlignment="gravity" />
+
+
+                </RelativeLayout>
+                <!--            <ImageView-->
+                <!--                android:id="@+id/iv_pair_list"-->
+                <!--                style="@style/general_btn_style"-->
+                <!--                android:layout_marginTop="0dp"-->
+                <!--                android:src="@drawable/paired" />-->
+
+
+                <TextView
+                    android:id="@+id/txt_status"
+                    style="@style/btn_style2"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="@dimen/fragment_pair2_margin"
+                    android:layout_marginTop="@dimen/fragment_pair2_margin"
+                    android:layout_weight="1"
+                    android:text="@string/status_disconnected" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="@dimen/fragment_pair2_margin"
+                    android:layout_weight="2"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/iv_connect"
+                        style="@style/btn_style3"
+                        android:layout_marginHorizontal="@dimen/fragment_pair2_margin"
+                        android:background="@drawable/selector_btn_bt_on"
+                        android:paddingBottom="10dp"
+                        android:text="@string/Connect" />
+
+                    <Button
+                        android:id="@+id/iv_disconnect"
+                        style="@style/btn_style3"
+                        android:layout_marginHorizontal="@dimen/fragment_pair2_margin"
+                        android:background="@drawable/selector_btn_bt_off"
+                        android:paddingBottom="10dp"
+                        android:text="@string/Disconnect" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="@dimen/fragment_pair2_margin"
+                    android:layout_marginBottom="@dimen/fragment_pair2_margin"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/f2_txt_general"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginHorizontal="@dimen/fragment_pair2_margin"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/auto_connect" />
+
+                    <Button
+                        android:id="@+id/btn_autoconnect_state"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginHorizontal="@dimen/fragment_pair2_margin"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_checkbox_unselected2"
+                        android:gravity="left|center_vertical"
+                        android:paddingLeft="45dp"
+                        android:text="@string/state_off"
+                        android:textAlignment="gravity"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/f2_txt_size1" />
+
+
+                </LinearLayout>
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_device"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/fragment_pair2_margin"
+            android:layout_marginTop="66dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="25dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/pb_search"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="@dimen/tw_dp_w87"
+        android:layout_height="@dimen/tw_dp_h87"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/tw_dp_h4"
+        android:visibility="gone" />
+
+
+</RelativeLayout>

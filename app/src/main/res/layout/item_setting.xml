@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/tw_dp_h96"
+    android:background="@drawable/t_bg"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/tw_dp_w20"
+    android:paddingEnd="@dimen/tw_dp_w20"
+    android:paddingTop="@dimen/tw_dp_h8"
+    android:paddingBottom="@dimen/tw_dp_h8">
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:textColor="@color/color_white"
+        android:textSize="@dimen/tw_dp_h32"
+        tools:text="Device Name" />
+
+    <TextView
+        android:id="@+id/tv_value"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_vertical|right"
+        android:maxLines="1"
+        android:textColor="@color/color_white"
+        android:textSize="@dimen/tw_dp_h32"
+        android:layout_marginLeft="@dimen/tw_dp_w32"
+        android:layout_marginRight="@dimen/tw_dp_w32"
+        tools:text="Device Mac" />
+
+    <ImageView
+        android:id="@+id/iv_more"
+        android:layout_width="@dimen/tw_dp_h56"
+        android:layout_height="@dimen/tw_dp_h56"
+        android:scaleType="centerInside"
+        android:src="@drawable/more" />
+</LinearLayout>
