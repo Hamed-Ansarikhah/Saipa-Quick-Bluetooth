@@ -1,7 +1,10 @@
 package com.tw.bt;
 
+import android.content.BroadcastReceiver;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.os.Binder;
 import android.os.Handler;
@@ -29,6 +32,7 @@ import com.tw.bt.widget.CallingView;
 import com.tw.bt.widget.IncomingView;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 
 public class ATBluetoothService extends BaseBTService implements IMusicService, IBroadcast, IAIOSReceive{
 
@@ -43,6 +47,32 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
     private AIOSReceiveManager aiosReceiveManager;
 
     public boolean dial_ui = false;// 是否处在拨号界面
+
+    /**
+     * Watches soundMix Broadcasts to pause or resume music
+    * */
+    private BroadcastReceiver soundMixBroadcast = new BroadcastReceiver() {
+        private int mode = -1;
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if(intent.getAction().equals("com.rayan.intent.action.DO_MUTE"))
+                mode = 1;
+            else if (intent.getAction().equals("com.rayan.intent.action.DO_UNMUTE"))
+                mode = 2;
+            else
+                mode = -1;
+            Log.i(TAG, "time : " + Calendar.getInstance().getTime() + "soundMixReceiver : " + mode + " action = " + intent.getAction());
+            switch (mode) {
+                case 1 :
+                    mPresenter.musicPlayPause();
+                    break;
+                case 2 :
+                    mPresenter.playPauseMusic();
+                    break;
+                default:{}
+            }
+        }
+    };
 
     @Override
     public String initDefaultDeviceName(){
@@ -84,6 +114,10 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
         // 来电、通话悬浮框
         incomingView = new IncomingView(this,mPresenter);
         callingView = new CallingView(this,mPresenter);
+        IntentFilter intentFilter = new IntentFilter();
+        intentFilter.addAction("com.rayan.intent.action.DO_MUTE");
+        intentFilter.addAction("com.rayan.intent.action.DO_UNMUTE");
+        registerReceiver(soundMixBroadcast , intentFilter);
 
         mPresenter.getConnectState();//获取连接状态
         mPresenter.getDeviceInfo();//获取设备名称和密码
@@ -363,6 +397,10 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
         if(aiosReceiveManager != null){
             aiosReceiveManager.unRegister();
         }
+
+        if(soundMixBroadcast !=null)
+            unregisterReceiver(soundMixBroadcast);
+
         Log.d(TAG,"onDestroy: ");
         incomingView.hide();
         incomingView = null;
