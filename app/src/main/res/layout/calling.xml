@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
+    android:paddingTop="80dp">
+
+    <LinearLayout
+        android:id="@+id/ll_incalling2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/calling_bg"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/iv_off3"
+            android:layout_width="@dimen/tw_dp_w232"
+            android:layout_height="@dimen/tw_dp_h202"
+            android:layout_marginStart="@dimen/tw_dp_w50"
+            android:background="@drawable/btn_off" />
+
+        <TextView
+            android:id="@+id/tv_call_number3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/tw_dp_h40" />
+
+        <ImageView
+            android:id="@+id/iv_on_in_change3"
+            android:layout_width="@dimen/tw_dp_w232"
+            android:layout_height="@dimen/tw_dp_h202"
+            android:layout_marginEnd="@dimen/tw_dp_w50"
+            android:background="@drawable/level_three_phone_bg" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_incalling1"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h116"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/calling_bg"
+        android:gravity="center"
+        android:paddingTop="@dimen/tw_dp_h12"
+        android:paddingBottom="@dimen/tw_dp_h12"
+        android:visibility="visible">
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/calling_voice"
+            android:layout_width="@dimen/tw_dp_w300"
+            android:layout_height="@dimen/tw_dp_h96"
+            android:scaleType="centerInside"
+            android:src="@drawable/calling_btn_mute"
+            android:background="@drawable/calling_b_bg" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/calling_hung"
+            android:layout_width="@dimen/tw_dp_w300"
+            android:layout_height="@dimen/tw_dp_h96"
+            android:scaleType="centerInside"
+            android:src="@drawable/calling_btn_hung"
+            android:background="@drawable/calling_b_bg"/>
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/calling_dial"
+            android:layout_width="@dimen/tw_dp_w300"
+            android:layout_height="@dimen/tw_dp_h96"
+            android:scaleType="centerInside"
+            android:src="@drawable/calling_btn_dial"
+            android:background="@drawable/calling_b_bg" />
+        <View style="@style/place_holder" />
+    </LinearLayout>
+
+</RelativeLayout>

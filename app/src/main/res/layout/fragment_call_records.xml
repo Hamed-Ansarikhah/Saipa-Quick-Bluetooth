@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    tools:layout_height="456dp">
+
+    <LinearLayout
+        android:id="@+id/tl_layout"
+        android:layout_width="@dimen/tw_dp_w227"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/tw_dp_w16"
+        android:layout_marginEnd="@dimen/tw_dp_w8"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/tw_dp_h8"
+        android:paddingBottom="@dimen/tw_dp_h8">
+
+        <ImageView
+            android:id="@+id/iv_in_list"
+            style="@style/general_btn_style"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/call_received" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_out_list"
+            style="@style/general_btn_style"
+            android:src="@drawable/call_outgoing" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_miss_list"
+            style="@style/general_btn_style"
+            android:src="@drawable/call_missed" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_delete_recorder"
+            style="@style/general_btn_style"
+            android:layout_marginBottom="0dp"
+            android:src="@drawable/remove" />
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_recorder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/tw_dp_w8"
+        android:layout_marginTop="@dimen/tw_dp_h8"
+        android:layout_marginEnd="@dimen/tw_dp_w16"
+        android:background="@drawable/t_list_bg">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+
+</LinearLayout>

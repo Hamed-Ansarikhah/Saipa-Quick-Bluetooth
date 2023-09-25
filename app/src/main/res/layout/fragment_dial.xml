@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    tools:layout_height="456dp">
+
+    <LinearLayout
+        android:id="@+id/tl_layout"
+        android:layout_width="@dimen/tw_dp_w227"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/tw_dp_w16"
+        android:layout_marginTop="@dimen/tw_dp_h32"
+        android:layout_marginEnd="@dimen/tw_dp_w8"
+        android:layout_marginBottom="@dimen/tw_dp_h32"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/iv_call"
+            style="@style/general_btn_style"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/call" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_hung"
+            style="@style/general_btn_style"
+            android:src="@drawable/hung" />
+
+        <View style="@style/place_holder" />
+
+        <ImageView
+            android:id="@+id/iv_voice"
+            style="@style/general_btn_style"
+            android:src="@drawable/voice" />
+
+        <View style="@style/place_holder"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/iv_mute"
+            style="@style/general_btn_style"
+            android:layout_marginBottom="0dp"
+            android:src="@drawable/mute" 
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tr_dial"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/tw_dp_h8"
+        android:layout_marginEnd="@dimen/tw_dp_w16"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tw_dp_h110">
+
+            <TextView
+                android:id="@+id/tv_call_number"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/tw_dp_h40"
+                android:textStyle="normal"
+                android:background="@drawable/call_number_bg"/>
+
+            <RelativeLayout
+                android:layout_width="@dimen/tw_dp_w144"
+                android:layout_height="match_parent"
+                android:background="@drawable/call_number_delete_bg">
+
+                <ImageView
+                    android:id="@+id/iv_delete"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/btn_delete" />
+
+                <TextView
+                    android:id="@+id/tv_call_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/tw_dp_h26"
+                    android:textStyle="normal"
+                    android:visibility="invisible" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/tr_d_bg">
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/iv_digit_1"
+                    style="@style/dial_number_style"
+                    android:tag="1"
+                    android:text="@string/digit_1" />
+
+                <TextView
+                    android:id="@+id/iv_digit_2"
+                    style="@style/dial_number_style"
+                    android:tag="2"
+                    android:text="@string/digit_2" />
+
+                <TextView
+                    android:id="@+id/iv_digit_3"
+                    style="@style/dial_number_style"
+                    android:tag="3"
+                    android:text="@string/digit_3" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/iv_digit_4"
+                    style="@style/dial_number_style"
+                    android:tag="4"
+                    android:text="@string/digit_4" />
+
+                <TextView
+                    android:id="@+id/iv_digit_5"
+                    style="@style/dial_number_style"
+                    android:tag="5"
+                    android:text="@string/digit_5" />
+
+                <TextView
+                    android:id="@+id/iv_digit_6"
+                    style="@style/dial_number_style"
+                    android:tag="6"
+                    android:text="@string/digit_6" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/iv_digit_7"
+                    style="@style/dial_number_style"
+                    android:tag="7"
+                    android:text="@string/digit_7" />
+
+                <TextView
+                    android:id="@+id/iv_digit_8"
+                    style="@style/dial_number_style"
+                    android:tag="8"
+                    android:text="@string/digit_8" />
+
+                <TextView
+                    android:id="@+id/iv_digit_9"
+                    style="@style/dial_number_style"
+                    android:tag="9"
+                    android:text="@string/digit_9" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="1dip"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/iv_digit_xing"
+                    style="@style/dial_number_style"
+                    android:tag="*"
+                    android:text="@string/digit_x0" />
+
+                <TextView
+                    android:id="@+id/iv_digit_0"
+                    style="@style/dial_number_style"
+                    android:tag="0"
+                    android:text="@string/digit_0" />
+
+                <TextView
+                    android:id="@+id/iv_digit_jing"
+                    style="@style/dial_number_style"
+                    android:tag="#"
+                    android:text="@string/digit_x1" />
+            </TableRow>
+        </TableLayout>
+    </LinearLayout>
+
+</LinearLayout>

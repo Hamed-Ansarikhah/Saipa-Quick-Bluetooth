@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr"
+    android:paddingTop="@dimen/statusbar_height"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/tl_layout2"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:layout_marginRight="@dimen/fragment_dial2_margin"
+        android:layout_marginLeft="@dimen/fragment_dial2_margin"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/iv_download"
+            style="@style/general_btn_style0"
+            android:src="@drawable/selector_btn_phonebook_dl" />
+        <View
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+     <View
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+     <View
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+     <View
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+     <View
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+
+        <!--        <ImageView-->
+        <!--            android:id="@+id/iv_contact_list"-->
+        <!--            style="@style/general_btn_style"-->
+        <!--            android:layout_marginTop="0dp"-->
+        <!--            android:src="@drawable/dial_2"-->
+        <!--            android:padding="10dp"/>-->
+
+
+        <!--        <ImageView-->
+        <!--            android:id="@+id/iv_collect_list"-->
+        <!--            style="@style/general_btn_style"-->
+        <!--            android:src="@drawable/pb_favorite" />-->
+
+
+        <!--        <ImageView-->
+        <!--            android:id="@+id/iv_download"-->
+        <!--            style="@style/general_btn_style"-->
+        <!--            android:src="@drawable/download" />-->
+
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="8"
+        android:padding="@dimen/fragment_dial2_margin"
+        android:orientation="vertical">
+
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/tab_container"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_toRightOf="@+id/view_letter_index"
+                android:orientation="horizontal"
+
+                >
+
+                <RelativeLayout
+                    android:id="@+id/container_phone_book1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/phonebook_tab_pressed"
+                    android:layout_marginRight="@dimen/fragment_dial2_margin"
+
+                    >
+
+                    <ImageView
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:layout_alignParentLeft="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="20dp"
+                        android:src="@drawable/contact" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:text="@string/phone_book"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/f2_txt_size1" />
+
+
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/container_call_record"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/selector_phonebook_tab"
+                    android:layout_marginLeft="@dimen/fragment_dial2_margin"
+
+                    >
+
+                    <ImageView
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:layout_alignParentLeft="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="20dp"
+                        android:src="@drawable/clock" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:text="@string/history_call"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/f2_txt_size1" />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+            <RelativeLayout
+                android:id="@+id/rl_search"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_toRightOf="@+id/view_letter_index"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/edit_query"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/tw_dp_w1"
+                    android:layout_marginRight="@dimen/tw_dp_w1"
+                    android:background="@drawable/shape_search_contact"
+                    android:gravity="center"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:textColor="@color/color_black"
+                    android:textSize="@dimen/tw_dp_h30"
+                    android:visibility="visible" />
+
+
+                <ImageView
+                    android:id="@+id/iv_done_searchmode"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/ic_baseline_done_24"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginRight="20dp"
+                    />
+
+<!--                <ImageView-->
+<!--                    android:id="@+id/iv_back_delete"-->
+<!--                    android:layout_width="@dimen/tw_dp_w174"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    android:layout_alignParentRight="true"-->
+<!--                    android:scaleType="centerInside"-->
+<!--                    android:src="@drawable/btn_delete"-->
+<!--                    android:visibility="gone" />-->
+            </RelativeLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_contact"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/tab_container"
+                android:layout_toRightOf="@+id/view_letter_index"
+                android:paddingTop="@dimen/tw_dp_h8"
+                android:layout_marginTop="15dp"
+                android:paddingBottom="@dimen/tw_dp_h8">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+            <com.tw.bt.widget.IndexLetter
+                android:id="@+id/view_letter_index"
+                android:layout_width="@dimen/tw_dp_w32"
+                android:layout_height="match_parent"
+                android:layout_alignParentLeft="true"
+                android:layout_below="@+id/tab_container"
+                android:layout_marginTop="@dimen/tw_dp_h4" />
+        </RelativeLayout>
+
+        <ProgressBar
+            android:id="@+id/pb_load"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="@dimen/tw_dp_w64"
+            android:layout_height="@dimen/tw_dp_h64"
+            android:layout_marginBottom="@dimen/tw_dp_h4"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tl_layout"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:layout_marginRight="@dimen/fragment_dial2_margin"
+        android:layout_marginLeft="@dimen/fragment_dial2_margin"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/iv_back_pb"
+            style="@style/general_btn_style0"
+            android:src="@drawable/selector_btn_phonebook_back" />
+        <ImageView
+            android:id="@+id/iv_search_pb"
+            style="@style/general_btn_style"
+            android:src="@drawable/ic_search"
+            android:padding="20dp"/>
+
+        <ImageView
+            android:id="@+id/iv_call_pb"
+            style="@style/general_btn_style"
+            android:src="@drawable/dial_2"
+            android:padding="20dp"/>
+
+<!--        <ImageView-->
+<!--            android:id="@+id/iv_contact_list"-->
+<!--            style="@style/general_btn_style"-->
+<!--            android:layout_marginTop="0dp"-->
+<!--            android:src="@drawable/dial_2"-->
+<!--            android:padding="10dp"/>-->
+
+
+<!--        <ImageView-->
+<!--            android:id="@+id/iv_collect_list"-->
+<!--            style="@style/general_btn_style"-->
+<!--            android:src="@drawable/pb_favorite" />-->
+
+
+<!--        <ImageView-->
+<!--            android:id="@+id/iv_download"-->
+<!--            style="@style/general_btn_style"-->
+<!--            android:src="@drawable/download" />-->
+
+        <ImageView
+            android:id="@+id/iv_delete_contact_one"
+            style="@style/general_btn_style"
+            android:src="@drawable/bin_1"
+            android:padding="25dp"/>
+
+
+        <ImageView
+            android:id="@+id/iv_delete_contact"
+            style="@style/general_btn_style"
+            android:src="@drawable/bin_all"
+            android:padding="25dp"/>
+
+    </LinearLayout>
+</LinearLayout>

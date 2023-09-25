@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navi_dial"
+        android:icon="@drawable/lev_navi_dial"
+        android:title=""
+        />
+
+    <item
+        android:id="@+id/navi_call_records"
+        android:icon="@drawable/lev_navi_call_records"
+        android:title=""
+        />
+
+    <item
+        android:id="@+id/navi_phone_book"
+        android:icon="@drawable/lev_navi_phone_book"
+        android:title=""
+        />
+
+    <item
+        android:id="@+id/navi_a2dp"
+        android:icon="@drawable/lev_navi_a2dp"
+        android:title=""
+        />
+
+    <item
+        android:id="@+id/navi_pair"
+        android:icon="@drawable/lev_navi_pair"
+        android:title=""
+        />
+
+
+
+</menu>

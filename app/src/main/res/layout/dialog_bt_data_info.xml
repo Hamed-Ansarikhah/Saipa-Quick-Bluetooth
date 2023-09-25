@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <Button
+        android:id="@+id/info_go"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/btn_to_bt_data_bg"
+        android:text="@string/info_go"
+        android:textColor="@android:color/white"
+        android:textSize="28dip" />
+
+    <LinearLayout
+        android:id="@+id/ll_data_service"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tw_dp_h384"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:background="@drawable/bg_g_info"
+        android:gravity="right"
+        android:orientation="vertical">
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_below="@+id/ll_data_service"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="80dp"
+        android:gravity="center_vertical"
+        android:text="@string/info_text"
+        android:textColor="@android:color/white"
+        android:textSize="15dip" />
+</RelativeLayout>
