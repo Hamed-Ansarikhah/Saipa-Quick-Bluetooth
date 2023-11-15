@@ -64,7 +64,7 @@ public class SettingFragment extends BaseBTFragment implements OnClickListener, 
 
     public View onCreateView(LayoutInflater inflater,ViewGroup container,Bundle savedInstanceState){
         v = inflater.inflate(R.layout.fragment_setting,container,false);
-        v2 = inflater.inflate(R.layout.fragment_pair2,container,false);
+//        v2 = inflater.inflate(R.layout.fragment_pair2,container,false);
         return v;
     }
 

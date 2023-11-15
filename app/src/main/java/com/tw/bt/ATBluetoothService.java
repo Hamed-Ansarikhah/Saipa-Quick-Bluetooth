@@ -2,6 +2,7 @@ package com.tw.bt;
 
 import android.content.ComponentName;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.os.Binder;
 import android.os.Handler;
@@ -18,6 +19,7 @@ import com.eckom.xtlibrary.twproject.bt.model.BTModel;
 import com.eckom.xtlibrary.twproject.bt.service.BTMusicService;
 import com.eckom.xtlibrary.twproject.bt.service.BTMusicService.IMusicService;
 import com.eckom.xtlibrary.twproject.utils.DeviceUtils;
+import com.tw.bt.receivers.MediaStateReceiver;
 import com.tw.bt.voice.AIOSBroadcastHelper;
 import com.tw.bt.voice.AIOSReceiveManager;
 import com.tw.bt.voice.AIOSReceiveManager.IAIOSReceive;
@@ -47,6 +49,8 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
 
     public boolean dial_ui = false;// 是否处在拨号界面
 
+    MediaStateReceiver mediaStateReceiver ;
+
     @Override
     public String initDefaultDeviceName(){
         String systemVersion = DeviceUtils.getSystemVersion();
@@ -57,6 +61,7 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
             }
         }
     }
+
 
     @Override
     public String initDefaultDevicePin(){
@@ -98,10 +103,13 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
         mPresenter.getDeviceInfo();//获取设备名称和密码
         mPresenter.querySource();//获取当前声音源
 
-
+        mediaStateReceiver = new MediaStateReceiver();
+        registerReceiver(mediaStateReceiver,new IntentFilter("hosh_afzar.ACTION.MEDIA_STATE"));
 
         Log.d(TAG,"onCreate: ");
     }
+
+
 
     @Override
     public IBinder onBind(Intent intent){
@@ -378,7 +386,7 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
         callingView.hide();
         callingView = null;
 
-
+        unregisterReceiver(mediaStateReceiver);
     }
 
     /**

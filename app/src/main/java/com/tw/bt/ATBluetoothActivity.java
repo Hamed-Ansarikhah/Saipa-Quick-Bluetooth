@@ -90,6 +90,7 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
     protected SplitFragment splitFragment;
 
     private Fragment mCurrentFragment;
+    private String lastFragment = null;
 
     private TextView tv_tip;
     private LinearLayout ll_bottom_item;
@@ -109,7 +110,8 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
     int page = -1;
 
     //tw service hamed
-    private TWTW mTW = null;
+//    private TWTW mTW = null;
+
 
     public static ATBluetoothActivity getInstance(){
         return atBluetoothActivity;
@@ -130,6 +132,7 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
 
         atBluetoothActivity = this ;
 
+
         showZoomModeSplit = getResources().getBoolean(R.bool.show_zoom_mode_split);
         super.onCreate(savedInstanceState);
         initService();
@@ -139,7 +142,11 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
         onConnectStateChange(commonData.mCurrentHFP);
 
         //tw service hamed
-        mTW = TWTW.open();
+//        mTW = TWTW.open();
+
+        if(!commonData.mDeviceName.equals("SAIPA")){
+            mPresenter.setDeviceName("SAIPA");
+        }
 
 
     }
@@ -561,6 +568,19 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
     public void onCallStateInfo(int callState,String name,String number){
         switch(callState){
             case CommonData.CALL_STATE_IDLE:{
+                if(lastFragment!=null){
+                    if(lastFragment.equals("title_bt_phonebook")){
+                        showFragment(ContactFragment2.TAG,phoneBookFragment2,"title_bt_phonebook");
+                        lastFragment = null ;
+                    }else if(lastFragment.equals("title_bt_music")){
+                        showFragment(A2dpFragment.TAG,a2dpFragment,"title_bt_music");
+                        lastFragment = null ;
+                    }else if(lastFragment.equals("title_bt_pair")){
+                        showFragment(PairFragment2.TAG,pairFragment2,null);
+                        lastFragment = null ;
+                    }
+                }
+
                 if(!isSplitMode()){
                     showFragmentById(commonData.prevViewId);// 切换到通话前的界面
                 }
@@ -569,8 +589,19 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
             case CommonData.CALL_STATE_CALLING:
             case CommonData.CALL_STATE_DIALING1:
             case CommonData.CALL_STATE_DIALING2:{
+
                 if(!isSplitMode()){
+
+                    if(mCurrentFragment==phoneBookFragment2){
+                        lastFragment = "title_bt_phonebook";
+                    }else if(mCurrentFragment==a2dpFragment){
+                        lastFragment = "title_bt_music";
+                    }else if(mCurrentFragment==pairFragment2){
+                        lastFragment = "title_bt_pair";
+                    }
+
                     showFragmentById(R.id.ib_dial);
+
                 }
                 break;
             }
@@ -723,6 +754,7 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
             case R.id.btn_dialer_music :
                 showFragmentById(R.id.ib_a2dp);
                 break;
+
             case R.id.btn_dialer_dial :
                 showFragmentById(R.id.ib_phone_book);
                 if(phoneBookFragment2!=null){
@@ -786,13 +818,11 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
 //            showFragmentById(R.id.ib_pair);
             if(dialFragment2!=null) dialFragment2.disableItems(false);
             BTApplication.isBluetoothConnected = false ;
-           // hhhhhhhhhh
 //            Toast.makeText(this, "hide items", Toast.LENGTH_SHORT).show();
         }else{
             if(dialFragment2!=null) dialFragment2.disableItems(true);
             BTApplication.isBluetoothConnected = true ;
 
-            //hhhhhhhhhh
 //            Toast.makeText(this, "show items", Toast.LENGTH_SHORT).show();
         }
     }
@@ -924,6 +954,7 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
             }
         });
 
+
 //        builder.setIcon(R.drawable.ic_dialog_call);
 //        builder.setTitle(title);
 //        builder.setPositiveButton(R.string.alert_dialog_ok,new DialogInterface.OnClickListener(){
@@ -991,8 +1022,6 @@ public class ATBluetoothActivity extends BaseBTActivity implements PairFragment2
             ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(getCurrentFocus().getWindowToken(),InputMethodManager.HIDE_NOT_ALWAYS);
         }
     }
-
-
 
 
 }

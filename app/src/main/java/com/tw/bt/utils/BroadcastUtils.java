@@ -16,4 +16,15 @@ public class BroadcastUtils {
                 new ComponentName("com.rayan.rayanquickbase3","com.rayan.rayanquickbase3.receivers.StatusBarConfigReceiver"));
         ctx.sendBroadcast(intent);
     }
+
+    public static void sendMediaStateBroadcast(Context ctx, boolean isPlaying) {
+        if (ctx == null)
+            return;
+        Intent mIntent = new Intent("hosh_afzar.ACTION.MEDIA_STATE");
+        mIntent.putExtra("isPlaying", isPlaying);
+        mIntent.putExtra("media_type", "BLUETOOTH");
+        ctx.sendBroadcast(mIntent);
+    }
+
+
 }
