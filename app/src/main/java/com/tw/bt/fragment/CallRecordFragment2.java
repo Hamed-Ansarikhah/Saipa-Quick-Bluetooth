@@ -247,6 +247,7 @@ public class CallRecordFragment2 extends BaseBTFragment implements OnClickListen
             outCallRecordList.clear();
             missCallRecordList.clear();
             callRecordAdapter.notifyDataSetChanged();
+            
         }
     }
 
@@ -258,6 +259,8 @@ public class CallRecordFragment2 extends BaseBTFragment implements OnClickListen
 //                break;
 //            }
 //            case RECORD_TYPE_OUT:{
+
+
 //                iv_out_list.getBackground().setLevel(1);
 //                break;
 //            }

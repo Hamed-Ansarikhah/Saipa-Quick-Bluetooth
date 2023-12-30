@@ -17,12 +17,10 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
-import android.widget.Toast;
 
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -38,9 +36,9 @@ import com.eckom.xtlibrary.twproject.fragment.BaseBTFragment;
 import com.tw.bt.ATBluetoothActivity;
 import com.tw.bt.R;
 import com.tw.bt.adapter.CallRecordAdapter2;
+import com.tw.bt.adapter.ContactAdapter2;
 import com.tw.bt.adapter.ContactAdapter2.OnCollectClickListener;
 import com.tw.bt.adapter.ContactAdapter2.OnItemLongClickListener;
-import com.tw.bt.adapter.ContactAdapter2;
 import com.tw.bt.utils.BroadcastUtils;
 import com.tw.bt.widget.IndexLetter;
 import com.tw.bt.widget.IndexLetter.LetterListener;
@@ -62,11 +60,11 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
 
     private View v;
 
-//    private ImageView iv_contact_list;
+    //    private ImageView iv_contact_list;
 //    private ImageView iv_collect_list;
     private ImageView iv_download;
     private ImageView iv_delete_contact;
-//    private ImageView iv_back_delete;
+    //    private ImageView iv_back_delete;
     private ImageView iv_back_pb;
     private ImageView iv_delete_contact_one;
     private ImageView iv_search_pb;
@@ -104,12 +102,12 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
 
     private boolean showFavorite = false;//是否显示收藏列表，如果显示收藏列表，则不显示SIM卡联系人
     private boolean showFastScrollView = false;//是否列表显示快速滑动条
-    private OnClickListener onClickListener ;
+    private OnClickListener onClickListener;
 
-    final int TAB1 = 1 ;
-    final int TAB2 = 2 ;
+    final int TAB1 = 1;
+    final int TAB2 = 2;
 
-    int selectedTab = TAB1 ;
+    int selectedTab = TAB1;
 
 
     //========================================callRecordData=======================================
@@ -121,8 +119,7 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     private static final int RECORD_TYPE_MISS = 2;
 
 
-
-    public interface OnClickListener{
+    public interface OnClickListener {
         void onClick_contactFragment(int id);
     }
 
@@ -131,26 +128,47 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater,ViewGroup container,Bundle savedInstanceState){
-        super.onCreateView(inflater,container,savedInstanceState);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        super.onCreateView(inflater, container, savedInstanceState);
 //        v = inflater.inflate(R.layout.fragment_phone_book,container,false);
-        v = inflater.inflate(R.layout.fragment_phone_book2,container,false);
-
+        v = inflater.inflate(R.layout.fragment_phone_book2, container, false);
+        Log.i(TAG, "onCreateView: " + callRecordList.size());
         return v;
     }
 
     @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        Log.i(TAG, "onAttach: " + callRecordList.size());
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        Log.i(TAG, "onViewCreated: " + callRecordList.size());
+    }
+
+
+    @Override
     public void onStart() {
         super.onStart();
-
-        BroadcastUtils.sendStatusBarBroadcast(getActivity() ,"title_bt_phonebook",-1);
+        Log.i(TAG, "onStart: " + callRecordList.size());
+        BroadcastUtils.sendStatusBarBroadcast(getActivity(), "title_bt_phonebook", -1);
 
     }
 
     @Override
-    public void onPause(){
+    public void onStop() {
+        super.onStop();
+        Log.i(TAG, "onStop: " + callRecordList.size());
+    }
+
+    @Override
+    public void onPause() {
         super.onPause();
-        if(commonData.mDownLoadState == CommonData.DOWNLOAD_TYPE_START){
+        Log.i(TAG, "onPause: " + callRecordList.size());
+//        callRecordList.clear();
+        if (commonData.mDownLoadState == CommonData.DOWNLOAD_TYPE_START) {
             mPresenter.cancelDownloadContact();
             commonData.mDownLoadState = CommonData.DOWNLOAD_TYPE_IDLE;
         }
@@ -158,13 +176,13 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public String initFragmentTag(){
+    public String initFragmentTag() {
 
         return TAG;
     }
 
     @Override
-    public void initView(View v){
+    public void initView(View v) {
 
 //        iv_contact_list = (ImageView) v.findViewById(R.id.iv_contact_list);
 //        iv_collect_list = (ImageView) v.findViewById(R.id.iv_collect_list);
@@ -175,8 +193,8 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         iv_back_pb = (ImageView) v.findViewById(R.id.iv_back_pb);
         iv_search_pb = (ImageView) v.findViewById(R.id.iv_search_pb);
         iv_done_searchmode = (ImageView) v.findViewById(R.id.iv_done_searchmode);
-        container_call_record = (RelativeLayout)v.findViewById(R.id.container_call_record);
-        container_phone_book = (RelativeLayout)v.findViewById(R.id.container_phone_book1);
+        container_call_record = (RelativeLayout) v.findViewById(R.id.container_call_record);
+        container_phone_book = (RelativeLayout) v.findViewById(R.id.container_phone_book1);
         iv_call_pb = (ImageView) v.findViewById(R.id.iv_call_pb);
         edit_query = (EditText) v.findViewById(R.id.edit_query);
         rv_contact = (RecyclerView) v.findViewById(R.id.rv_contact);
@@ -186,14 +204,16 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
 
 //        layoutManager = new LinearLayoutManager(getActivity());
         layoutManager = new GridLayoutManager(getActivity(), 1);
-
+//        layoutManager.setAutoMeasureEnabled(false);
+//        layoutManager.onMeasure();
+//        Log.i(TAG, "initView" + layoutManager.isAutoMeasureEnabled());
         rv_contact.setLayoutManager(layoutManager);
         layoutManager.setOrientation(RecyclerView.VERTICAL);
 
 
-        contactAdapter = new ContactAdapter2(phoneBookList,getActivity());
+        contactAdapter = new ContactAdapter2(phoneBookList, getActivity());
         //========================================callRecordData=======================================
-        callRecordAdapter = new CallRecordAdapter2(getActivity(),callRecordList);
+        callRecordAdapter = new CallRecordAdapter2(getActivity(), callRecordList);
         //=============================================================================================
 
         rv_contact.setAdapter(contactAdapter);
@@ -201,37 +221,37 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         rv_contact.setItemAnimator(new DefaultItemAnimator());
         contactAdapter.setOnItemLongClickListener(this);
         contactAdapter.setOnCollectClickListener(this);
-        rv_contact.setOnScrollListener(new RecyclerView.OnScrollListener(){
+        rv_contact.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
-            public void onScrollStateChanged(RecyclerView recyclerView,int newState){
-                super.onScrollStateChanged(recyclerView,newState);
-                if(newState==2){
-                    switch (selectedTab){
+            public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+                if (newState == 2) {
+                    switch (selectedTab) {
                         case TAB1:
                             contactAdapter.resetSelection();
-                        break;
+                            break;
                         case TAB2:
                             callRecordAdapter.resetSelection();
-                        break;
+                            break;
                     }
                 }
-                try{
-                    if(layoutManager != null){
+                try {
+                    if (layoutManager != null) {
                         int position = layoutManager.findFirstCompletelyVisibleItemPosition();
                         String pin = contactAdapter.getDataList().get(position).getContactPin();
-                        if(TextUtils.isEmpty(pin) || pin.length() < 1){
+                        if (TextUtils.isEmpty(pin) || pin.length() < 1) {
                             return;
                         }
-                        view_letter_index.setLetterIndex(pin.substring(0,1));
+                        view_letter_index.setLetterIndex(pin.substring(0, 1));
                     }
-                }catch(Exception e){
-                    Log.e(TAG,"onScrollStateChanged: " + e.getMessage());
+                } catch (Exception e) {
+                    Log.e(TAG, "onScrollStateChanged: " + e.getMessage());
                 }
             }
 
             @Override
-            public void onScrolled(RecyclerView recyclerView,int dx,int dy){
-                super.onScrolled(recyclerView,dx,dy);
+            public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
             }
         });
 
@@ -248,29 +268,29 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         container_phone_book.setOnClickListener(this);
         iv_call_pb.setOnClickListener(this);
 
-        edit_query.addTextChangedListener(new TextWatcher(){
+        edit_query.addTextChangedListener(new TextWatcher() {
             @Override
-            public void onTextChanged(CharSequence s,int start,int before,int count){
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
 
-                switch (selectedTab){
+                switch (selectedTab) {
                     case TAB1:
-                        if((contactFilter != null) && (contactFilter.getStatus() != AsyncTask.Status.FINISHED)){
+                        if ((contactFilter != null) && (contactFilter.getStatus() != AsyncTask.Status.FINISHED)) {
                             contactFilter.cancel(true);
                         }
 
                         edit_query.setSelection(s.length());// 将光标移至文字末尾
-                        if(!TextUtils.isEmpty(s)){
+                        if (!TextUtils.isEmpty(s)) {
 //                    iv_back_delete.setVisibility(View.VISIBLE);
                             contactFilter = (ContactFilter) new ContactFilter().execute(s);
                         }
                         break;
                     case TAB2:
-                        if((callRecordFilter != null) && (callRecordFilter.getStatus() != AsyncTask.Status.FINISHED)){
+                        if ((callRecordFilter != null) && (callRecordFilter.getStatus() != AsyncTask.Status.FINISHED)) {
                             callRecordFilter.cancel(true);
                         }
 
                         edit_query.setSelection(s.length());// 将光标移至文字末尾
-                        if(!TextUtils.isEmpty(s)){
+                        if (!TextUtils.isEmpty(s)) {
 //                    iv_back_delete.setVisibility(View.VISIBLE);
                             callRecordFilter = (CallRecordFilter) new CallRecordFilter().execute(s);
                         }
@@ -280,20 +300,20 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
             }
 
             @Override
-            public void beforeTextChanged(CharSequence s,int start,int count,int after){
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
 
             @Override
-            public void afterTextChanged(Editable s){
-                if(TextUtils.isEmpty(s)){
+            public void afterTextChanged(Editable s) {
+                if (TextUtils.isEmpty(s)) {
 //                    iv_back_delete.setVisibility(View.GONE);
-                    switch(selectedTab){
-                        case TAB1:{
+                    switch (selectedTab) {
+                        case TAB1: {
                             contactAdapter.setDataList(phoneBookList);
                             contactAdapter.notifyDataSetChanged();
                             break;
                         }
-                        case TAB2:{
+                        case TAB2: {
                             callRecordAdapter.setRecordList(callRecordList);
                             callRecordAdapter.notifyDataSetChanged();
                             break;
@@ -305,9 +325,9 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
             }
         });
 
-        view_letter_index.setLetterListener(new LetterListener(){
+        view_letter_index.setLetterListener(new LetterListener() {
             @Override
-            public void setIndexPressWord(String letter){
+            public void setIndexPressWord(String letter) {
                 scrollToLetterIndex(letter);
             }
         });
@@ -318,25 +338,25 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public void initData(){
+    public void initData() {
         showFavorite = getResources().getBoolean(R.bool.show_favorite_list);
         showFastScrollView = getResources().getBoolean(R.bool.show_fast_scroll_view);
 //        contactAdapter.setShowFavorite(showFavorite);
 //        iv_collect_list.setImageResource(showFavorite ? R.drawable.pb_favorite : R.drawable.pb_sim);
         view_letter_index.setVisibility(showFastScrollView ? View.VISIBLE : View.GONE);
 
-        if(commonData.mCurrentHFP == CommonData.CONNECT_STATE_CONNECT){
-            if(commonData.allDataList.isEmpty()){
+        if (commonData.mCurrentHFP == CommonData.CONNECT_STATE_CONNECT) {
+            if (commonData.allDataList.isEmpty()) {
                 mPresenter.getContact();
                 mPresenter.getCollectContact();
-            }else{
+            } else {
                 phoneBookList = commonData.phoneBookList;
                 simDataList = commonData.simDataList;
                 allDataList = commonData.allDataList;
                 collectDataList.clear();
-                if(showFavorite){
+                if (showFavorite) {
                     collectDataList.addAll(commonData.collectDataList);
-                }else{
+                } else {
                     collectDataList.addAll(commonData.simDataList);
                 }
                 contactAdapter.setDataList(allDataList);
@@ -346,63 +366,70 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
 
 
         //========================================callRecordData=======================================
-        mPresenter.getCallRecord();
+        if (commonData.inCallRecordList.isEmpty() &&commonData.outCallRecordList.isEmpty() &&commonData.missCallRecordList.isEmpty()) {
+            mPresenter.getCallRecord();
+        }else {
+            callRecordList.clear();
+            callRecordList.addAll(commonData.inCallRecordList);
+            callRecordList.addAll(commonData.outCallRecordList);
+            callRecordList.addAll(commonData.missCallRecordList);
+        }
     }
 
     @Override
-    public void onClick(View view){
-        switch(view.getId()){
-            case R.id.iv_search_pb:{
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.iv_search_pb: {
                 contactType = CONTACT_TYPE_PHONE;
 //                if(leftSelectPos == 0){
-                    showTrEdit();
+                showTrEdit();
 //                }else{
 //                    hideTrEdit();
 //                }
 //                contactAdapter.setDataList(phoneBookList);
                 break;
             }
-            case R.id.iv_done_searchmode:{
+            case R.id.iv_done_searchmode: {
                 showInputMethod(false);
                 break;
             }
-            case R.id.iv_collect_list:{
-                if(!showFavorite){
+            case R.id.iv_collect_list: {
+                if (!showFavorite) {
                     contactType = CONTACT_TYPE_SIM;
-                }else {
-                    contactType =CONTACT_TYPE_COLLECTION;
+                } else {
+                    contactType = CONTACT_TYPE_COLLECTION;
                 }
-                if(leftSelectPos == 1){
+                if (leftSelectPos == 1) {
                     showTrEdit();
-                }else{
+                } else {
                     hideTrEdit();
                 }
                 contactAdapter.setDataList(showFavorite ? collectDataList : simDataList);
 //                updateLeftButtonState(1);
                 break;
             }
-            case R.id.iv_download:{
+            case R.id.iv_download: {
                 String dialogMessage = getString(R.string.download_pb_phone);
                 String dialogTitle = getString(R.string.download_pb_phone_title);
-                switch(contactType){
+                switch (contactType) {
 
                     case CONTACT_TYPE_PHONE:
 
-                        ((ATBluetoothActivity) getActivity()).showDialog(R.drawable.ic_dialog_pb_phone,dialogTitle,dialogMessage
-                                ,"",2);
+                        ((ATBluetoothActivity) getActivity()).showDialog(R.drawable.ic_dialog_pb_phone, dialogTitle, dialogMessage
+                                , "", 2);
                         break;
                     case CONTACT_TYPE_SIM:
-                        ((ATBluetoothActivity) getActivity()).showDialog(R.drawable.ic_dialog_pb_sim,dialogTitle,
-                                dialogMessage,"",3);
+                        ((ATBluetoothActivity) getActivity()).showDialog(R.drawable.ic_dialog_pb_sim, dialogTitle,
+                                dialogMessage, "", 3);
                         break;
                 }
                 break;
             }
-            case R.id.iv_delete_contact:{
+            case R.id.iv_delete_contact: {
 
                 String dialogTitle = "";
-                DialogInterface.OnClickListener onClick = null ;
-                switch (selectedTab){
+                DialogInterface.OnClickListener onClick = null;
+                switch (selectedTab) {
                     case TAB1:
                         dialogTitle = getString(R.string.remove_pb_phone);
                         onClick = new DialogInterface.OnClickListener() {
@@ -433,7 +460,7 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
                         break;
                 }
 
-                if (onClick!=null) {
+                if (onClick != null) {
                     AlertDialog.Builder builder = new AlertDialog.Builder(getActivity(), R.style.AlertDialogCustom);
                     builder.setIcon(R.drawable.ic_dialog_remove);
                     builder.setTitle(dialogTitle);
@@ -455,16 +482,16 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
 //                }
 //                break;
 //            }
-            case R.id.iv_back_pb:{
+            case R.id.iv_back_pb: {
                 onClickListener.onClick_contactFragment(R.id.iv_back_pb);
                 break;
             }
-            case R.id.iv_delete_contact_one:{
-                int selectedItem = -1 ;
-                switch (selectedTab){
+            case R.id.iv_delete_contact_one: {
+                int selectedItem = -1;
+                switch (selectedTab) {
                     case TAB1:
                         selectedItem = contactAdapter.getSelectedDevice();
-                        if(selectedItem>=0) {
+                        if (selectedItem >= 0) {
 //                            collectDataList.remove(selectedItem);
 //                            mPresenter.saveCollectContact(collectDataList);
                             phoneBookList.remove(selectedItem);
@@ -475,7 +502,7 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
                         break;
                     case TAB2:
                         selectedItem = callRecordAdapter.getSelectedDevice();
-                        if(selectedItem>=0) {
+                        if (selectedItem >= 0) {
                             callRecordList.remove(selectedItem);
                             callRecordAdapter.setRecordList(callRecordList);
                             callRecordAdapter.notifyDataSetChanged();
@@ -484,34 +511,34 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
                 }
                 break;
             }
-            case R.id.container_call_record:{
+            case R.id.container_call_record: {
 //                onClickListener.onClick_contactFragment(R.id.container_call_record);
 
                 changeTab(TAB2);
                 break;
             }
-            case R.id.container_phone_book1:{
+            case R.id.container_phone_book1: {
 //                onClickListener.onClick_contactFragment(R.id.container_call_record);
 
                 changeTab(TAB1);
                 break;
             }
-            case R.id.iv_call_pb:{
+            case R.id.iv_call_pb: {
                 int selectedDevice = -1;
-                String contactNumber = null ;
+                String contactNumber = null;
 
-                switch (selectedTab){
+                switch (selectedTab) {
                     case TAB1:
                         selectedDevice = contactAdapter.getSelectedDevice();
-                        if(selectedDevice>=0) {
+                        if (selectedDevice >= 0) {
                             TWContact twContact = contactAdapter.getDataList().get(contactAdapter.getSelectedDevice());
                             contactNumber = twContact.getContactNumber();
                         }
                         break;
                     case TAB2:
 
-                            selectedDevice = callRecordAdapter.getSelectedDevice();
-                        if(selectedDevice>=0) {
+                        selectedDevice = callRecordAdapter.getSelectedDevice();
+                        if (selectedDevice >= 0) {
                             TWRecorder twRecorder = callRecordAdapter.getDataList().get(callRecordAdapter.getSelectedDevice());
                             contactNumber = twRecorder.getRecorderNumber();
                         }
@@ -520,7 +547,7 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
                 }
 
 
-                if(selectedDevice>=0 && contactNumber!=null){
+                if (selectedDevice >= 0 && contactNumber != null) {
 
                     ((ATBluetoothActivity) getActivity()).callOut(contactNumber);
                 }
@@ -532,7 +559,7 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     private void changeTab(int tab) {
-        switch (tab){
+        switch (tab) {
             case TAB1:
                 selectedTab = TAB1;
                 rv_contact.setAdapter(contactAdapter);
@@ -555,68 +582,68 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public void onPhoneBookData(String contactName,String contactNumber){
-        super.onPhoneBookData(contactName,contactNumber);
-        TWContact book = new TWContact(contactName,contactNumber,PinyinConv.cn2py(contactName));
+    public void onPhoneBookData(String contactName, String contactNumber) {
+        super.onPhoneBookData(contactName, contactNumber);
+        TWContact book = new TWContact(contactName, contactNumber, PinyinConv.cn2py(contactName));
 
-        if(commonData.mDownLoadState == CommonData.DOWNLOAD_TYPE_START){
+        if (commonData.mDownLoadState == CommonData.DOWNLOAD_TYPE_START) {
 
-            if(getActivity() != null){
+            if (getActivity() != null) {
                 ((ATBluetoothActivity) getActivity()).showTip(phoneBookList.size() + " " + getString(R.string.record));
             }
         }
 
-        if(!phoneBookList.contains(book)){
+        if (!phoneBookList.contains(book)) {
             phoneBookList.add(book);
         }
 
-        if(contactType == CONTACT_TYPE_PHONE){
+        if (contactType == CONTACT_TYPE_PHONE) {
             contactAdapter.setDataList(phoneBookList);
             contactAdapter.notifyDataSetChanged();
         }
     }
 
     @Override
-    public void onSIMData(String contactName,String contactNumber){
-        super.onSIMData(contactName,contactNumber);
+    public void onSIMData(String contactName, String contactNumber) {
+        super.onSIMData(contactName, contactNumber);
 
-        TWContact book = new TWContact(contactName,contactNumber,PinyinConv.cn2py(contactName));
+        TWContact book = new TWContact(contactName, contactNumber, PinyinConv.cn2py(contactName));
 
-        if(commonData.mDownLoadState == CommonData.DOWNLOAD_TYPE_START){
-            if(!simDataList.contains(book)){
+        if (commonData.mDownLoadState == CommonData.DOWNLOAD_TYPE_START) {
+            if (!simDataList.contains(book)) {
                 simDataList.add(book);
             }
-            if(getActivity() != null){
+            if (getActivity() != null) {
                 ((ATBluetoothActivity) getActivity()).showTip(simDataList.size() + " " + getString(R.string.record));
             }
         }
-        if(contactType == CONTACT_TYPE_SIM){
+        if (contactType == CONTACT_TYPE_SIM) {
             contactAdapter.setDataList(simDataList);
             contactAdapter.notifyDataSetChanged();
         }
     }
 
     @Override
-    public void onContactDownLoadState(int state){
+    public void onContactDownLoadState(int state) {
         super.onContactDownLoadState(state);
-        if(commonData.mDownLoadState != CommonData.DOWNLOAD_TYPE_START){
-            switch(contactType){
+        if (commonData.mDownLoadState != CommonData.DOWNLOAD_TYPE_START) {
+            switch (contactType) {
                 case CONTACT_TYPE_PHONE:
-                    if(getActivity() != null){
+                    if (getActivity() != null) {
                         ((ATBluetoothActivity) getActivity()).showTip(getString(R.string.total) + " " + phoneBookList.size() + " " + getString(R.string.record));
                         ((ATBluetoothActivity) getActivity()).hideTipDelay(2000);
                     }
-                    if((mSort != null) && (mSort.getStatus() != AsyncTask.Status.FINISHED)){
+                    if ((mSort != null) && (mSort.getStatus() != AsyncTask.Status.FINISHED)) {
                         mSort.cancel(true);
                     }
                     mSort = (SortContact) new SortContact().execute();
                     break;
                 case CONTACT_TYPE_SIM:
-                    if(getActivity() != null){
+                    if (getActivity() != null) {
                         ((ATBluetoothActivity) getActivity()).showTip(getString(R.string.total) + " " + simDataList.size() + " " + getString(R.string.record));
                         ((ATBluetoothActivity) getActivity()).hideTipDelay(2000);
                     }
-                    if((mSort != null) && (mSort.getStatus() != AsyncTask.Status.FINISHED)){
+                    if ((mSort != null) && (mSort.getStatus() != AsyncTask.Status.FINISHED)) {
                         mSort.cancel(true);
                     }
                     mSort = (SortContact) new SortContact().execute();
@@ -626,7 +653,7 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public void onBtContactData(ArrayList<TWContact> twContactList){
+    public void onBtContactData(ArrayList<TWContact> twContactList) {
         super.onBtContactData(twContactList);
         phoneBookList.clear();
         phoneBookList.addAll(twContactList);
@@ -635,7 +662,7 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public void onFavoriteContactData(ArrayList<TWContact> twContactList){
+    public void onFavoriteContactData(ArrayList<TWContact> twContactList) {
         super.onFavoriteContactData(twContactList);
         collectDataList.clear();
         collectDataList.addAll(twContactList);
@@ -644,22 +671,22 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public void onCheckFavoriteStateCompleted(){
+    public void onCheckFavoriteStateCompleted() {
         super.onCheckFavoriteStateCompleted();
         contactAdapter.notifyDataSetChanged();
     }
 
     @Override
-    public void clearSimData(){
+    public void clearSimData() {
         super.clearSimData();
         simDataList.clear();
     }
 
     @Override
-    public void onDeviceHFP(int connectState){
+    public void onDeviceHFP(int connectState) {
         super.onDeviceHFP(connectState);
-        if(commonData.mCurrentHFP != CommonData.CONNECT_STATE_CONNECT){
-            if(commonData.mCurrentMac != null){
+        if (commonData.mCurrentHFP != CommonData.CONNECT_STATE_CONNECT) {
+            if (commonData.mCurrentMac != null) {
                 mPresenter.saveCollectContact(collectDataList);
             }
             phoneBookList.clear();
@@ -672,9 +699,9 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public void onDeviceHFPInfo(int connectState){
+    public void onDeviceHFPInfo(int connectState) {
         super.onDeviceHFPInfo(connectState);
-        if(commonData.mCurrentHFP != CommonData.CONNECT_STATE_CONNECT){
+        if (commonData.mCurrentHFP != CommonData.CONNECT_STATE_CONNECT) {
             phoneBookList.clear();
             simDataList.clear();
             allDataList.clear();
@@ -708,12 +735,12 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
 
 
     @Override
-    public void onLongClick(int position){
+    public void onLongClick(int position) {
 
     }
 
     @Override
-    public void onCollectClick(int position){
+    public void onCollectClick(int position) {
         TWContact twContact = contactAdapter.getDataList().get(position);
         int index = phoneBookList.indexOf(twContact);
         boolean favorite = twContact.isFavorite();
@@ -721,11 +748,11 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         mPresenter.updateContact(twContact);
 
         // 同步更新列表
-        if(twContact.isFavorite()){
+        if (twContact.isFavorite()) {
             collectDataList.add(twContact);
-        }else{
+        } else {
             collectDataList.remove(twContact);
-            if(index > -1 && index < phoneBookList.size()){
+            if (index > -1 && index < phoneBookList.size()) {
                 phoneBookList.get(index).setFavorite(false);
             }
         }
@@ -735,36 +762,37 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
     @Override
-    public void onDestroy(){
+    public void onDestroy() {
         super.onDestroy();
-        if((mSort != null) && (mSort.getStatus() != AsyncTask.Status.FINISHED)){
+        callRecordList.clear();
+        if ((mSort != null) && (mSort.getStatus() != AsyncTask.Status.FINISHED)) {
             mSort.cancel(true);
             mSort = null;
         }
-        if((contactFilter != null) && (contactFilter.getStatus() != AsyncTask.Status.FINISHED)){
+        if ((contactFilter != null) && (contactFilter.getStatus() != AsyncTask.Status.FINISHED)) {
             contactFilter.cancel(true);
             contactFilter = null;
         }
-        if((callRecordFilter != null) && (callRecordFilter.getStatus() != AsyncTask.Status.FINISHED)){
+        if ((callRecordFilter != null) && (callRecordFilter.getStatus() != AsyncTask.Status.FINISHED)) {
             callRecordFilter.cancel(true);
             callRecordFilter = null;
         }
     }
 
-    private class SortContact extends AsyncTask<Void,Void,ArrayList<TWContact>>{
+    private class SortContact extends AsyncTask<Void, Void, ArrayList<TWContact>> {
 
         @Override
-        protected void onPreExecute(){
+        protected void onPreExecute() {
             super.onPreExecute();
         }
 
         @Override
-        protected ArrayList<TWContact> doInBackground(Void... params){
-            if(isCancelled()){
+        protected ArrayList<TWContact> doInBackground(Void... params) {
+            if (isCancelled()) {
                 return null;
             }
             ArrayList<TWContact> list = new ArrayList<>();
-            switch(contactType){
+            switch (contactType) {
                 case CONTACT_TYPE_PHONE:
                     list = phoneBookList;
                     break;
@@ -772,9 +800,9 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
                     list = simDataList;
                     break;
             }
-            Collections.sort(list,new Comparator<TWContact>(){
+            Collections.sort(list, new Comparator<TWContact>() {
                 @Override
-                public int compare(TWContact twContact,TWContact t1){
+                public int compare(TWContact twContact, TWContact t1) {
                     return (twContact).getContactPin().compareTo((t1).getContactPin());
                 }
             });
@@ -782,13 +810,13 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         }
 
         @Override
-        protected void onPostExecute(ArrayList<TWContact> result){
-            if(result == null){
+        protected void onPostExecute(ArrayList<TWContact> result) {
+            if (result == null) {
                 return;
             }
 
             mPresenter.saveContact(result);
-            if((commonData.mCurrentHFP == CommonData.CONNECT_STATE_CONNECT) && (commonData.mCurrentMac != null)){
+            if ((commonData.mCurrentHFP == CommonData.CONNECT_STATE_CONNECT) && (commonData.mCurrentMac != null)) {
                 getActivity().sendBroadcast(new Intent(BroadcastManager.YZS_SYNC_CONTACTS).putExtra("mac",
                         commonData.mCurrentMac));
             }
@@ -797,18 +825,18 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         }
     }
 
-    private class ContactFilter extends AsyncTask<CharSequence,Void,ArrayList<TWContact>>{
+    private class ContactFilter extends AsyncTask<CharSequence, Void, ArrayList<TWContact>> {
         @Override
-        protected ArrayList<TWContact> doInBackground(CharSequence... params){
-            if(isCancelled())
+        protected ArrayList<TWContact> doInBackground(CharSequence... params) {
+            if (isCancelled())
                 return null;
             ArrayList<TWContact> twContacts = new ArrayList<TWContact>();
             CharSequence prefix = params[0];
-            if((prefix != null) && (prefix.length() > 0)){
+            if ((prefix != null) && (prefix.length() > 0)) {
                 String prefixString = prefix.toString().toUpperCase();
 
                 ArrayList<TWContact> contactList = null;
-                switch(contactType){
+                switch (contactType) {
                     case CONTACT_TYPE_PHONE:
                         contactList = phoneBookList;
                         break;
@@ -821,13 +849,13 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
                 }
 
                 int count = contactList.size();
-                for(int i = 0;i < count;i++){
+                for (int i = 0; i < count; i++) {
                     TWContact twContact = contactList.get(i);
-                    if((twContact.getContactNumber() != null) && twContact.getContactNumber().contains(prefixString)){
+                    if ((twContact.getContactNumber() != null) && twContact.getContactNumber().contains(prefixString)) {
                         twContacts.add(twContact);
-                    }else if((twContact.getContactName() != null) && (twContact.getContactName().contains(prefixString) || twContact.getContactName().toUpperCase().contains(prefixString))){
+                    } else if ((twContact.getContactName() != null) && (twContact.getContactName().contains(prefixString) || twContact.getContactName().toUpperCase().contains(prefixString))) {
                         twContacts.add(twContact);
-                    }else if((twContact.getContactPin() != null) && twContact.getContactPin().contains(prefixString)){
+                    } else if ((twContact.getContactPin() != null) && twContact.getContactPin().contains(prefixString)) {
                         twContacts.add(twContact);
                     }
                 }
@@ -836,11 +864,11 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         }
 
         @Override
-        protected void onPostExecute(ArrayList<TWContact> result){
-            if(result == null)
+        protected void onPostExecute(ArrayList<TWContact> result) {
+            if (result == null)
                 return;
 
-            if(queryDataList != null){
+            if (queryDataList != null) {
                 queryDataList.clear();
             }
             queryDataList = result;
@@ -850,14 +878,14 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         }
     }
 
-    private class CallRecordFilter extends AsyncTask<CharSequence,Void,ArrayList<TWRecorder>>{
+    private class CallRecordFilter extends AsyncTask<CharSequence, Void, ArrayList<TWRecorder>> {
         @Override
-        protected ArrayList<TWRecorder> doInBackground(CharSequence... params){
-            if(isCancelled())
+        protected ArrayList<TWRecorder> doInBackground(CharSequence... params) {
+            if (isCancelled())
                 return null;
             ArrayList<TWRecorder> twRecords = new ArrayList<TWRecorder>();
             CharSequence prefix = params[0];
-            if((prefix != null) && (prefix.length() > 0)){
+            if ((prefix != null) && (prefix.length() > 0)) {
                 String prefixString = prefix.toString().toUpperCase();
 
                 ArrayList<TWRecorder> recordList = null;
@@ -865,11 +893,11 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
                 recordList = callRecordList;
 
                 int count = recordList.size();
-                for(int i = 0;i < count;i++){
+                for (int i = 0; i < count; i++) {
                     TWRecorder twRecorder = recordList.get(i);
-                    if((twRecorder.getRecorderNumber() != null) && twRecorder.getRecorderNumber().contains(prefixString)){
+                    if ((twRecorder.getRecorderNumber() != null) && twRecorder.getRecorderNumber().contains(prefixString)) {
                         twRecords.add(twRecorder);
-                    }else if((twRecorder.getRecorderName() != null) && (twRecorder.getRecorderName().contains(prefixString) || twRecorder.getRecorderName().toUpperCase().contains(prefixString))){
+                    } else if ((twRecorder.getRecorderName() != null) && (twRecorder.getRecorderName().contains(prefixString) || twRecorder.getRecorderName().toUpperCase().contains(prefixString))) {
                         twRecords.add(twRecorder);
                     }
                 }
@@ -878,11 +906,11 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         }
 
         @Override
-        protected void onPostExecute(ArrayList<TWRecorder> result){
-            if(result == null)
+        protected void onPostExecute(ArrayList<TWRecorder> result) {
+            if (result == null)
                 return;
 
-            if(queryRecordList != null){
+            if (queryRecordList != null) {
                 queryRecordList.clear();
             }
             queryRecordList = result;
@@ -893,25 +921,25 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
     }
 
 
-    private void scrollToLetterIndex(String letter){
-        for(int i = 0;i < contactAdapter.getDataList().size();i++){
+    private void scrollToLetterIndex(String letter) {
+        for (int i = 0; i < contactAdapter.getDataList().size(); i++) {
             TWContact twContact = contactAdapter.getDataList().get(i);
 
             String contactPin = contactAdapter.getDataList().get(i).getContactPin();
-            if(TextUtils.isEmpty(contactPin)){
+            if (TextUtils.isEmpty(contactPin)) {
                 return;
             }
-            String substring = contactAdapter.getDataList().get(i).getContactPin().substring(0,1);
-            if(substring.equals(letter) && contactAdapter.getDataList().size() >= i){
+            String substring = contactAdapter.getDataList().get(i).getContactPin().substring(0, 1);
+            if (substring.equals(letter) && contactAdapter.getDataList().size() >= i) {
 
                 int firstItem = layoutManager.findFirstVisibleItemPosition();
                 int lastItem = layoutManager.findLastVisibleItemPosition();
-                if(i <= firstItem){
+                if (i <= firstItem) {
                     rv_contact.scrollToPosition(i);
-                }else if(i <= lastItem){
+                } else if (i <= lastItem) {
                     int top = rv_contact.getChildAt(i - firstItem).getTop();
-                    rv_contact.scrollBy(0,top);
-                }else{
+                    rv_contact.scrollBy(0, top);
+                } else {
                     rv_contact.scrollToPosition(i);
                 }
                 break;
@@ -919,11 +947,11 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         }
     }
 
-    private void showTrEdit(){
-        if(rl_search.getVisibility() == View.VISIBLE){
+    private void showTrEdit() {
+        if (rl_search.getVisibility() == View.VISIBLE) {
             hideTrEdit();
             iv_search_pb.setImageResource(R.drawable.ic_search);
-        }else{
+        } else {
             rl_search.setVisibility(View.VISIBLE);
             edit_query.requestFocus();
             showInputMethod(true);
@@ -931,52 +959,55 @@ public class ContactFragment2 extends BaseBTFragment implements OnClickListener,
         }
     }
 
-    private void hideTrEdit(){
+    private void hideTrEdit() {
         showInputMethod(false);
         edit_query.setText("");
         rl_search.setVisibility(View.GONE);
     }
 
-    private void showInputMethod(boolean s){
-        if(s){
-            ((InputMethodManager) mContext.getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(edit_query,0);
-        }else{
-            if(getActivity().getCurrentFocus() != null){
-                ((InputMethodManager) mContext.getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(getActivity().getCurrentFocus().getWindowToken(),InputMethodManager.HIDE_NOT_ALWAYS);
+    private void showInputMethod(boolean s) {
+        if (s) {
+            ((InputMethodManager) mContext.getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(edit_query, 0);
+        } else {
+            if (getActivity().getCurrentFocus() != null) {
+                ((InputMethodManager) mContext.getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(getActivity().getCurrentFocus().getWindowToken(), InputMethodManager.HIDE_NOT_ALWAYS);
             }
         }
     }
 
-
-
+    @Override
+    public void onResume() {
+        super.onResume();
+        Log.i(TAG, "onResume: " + callRecordList.size());
+    }
 
 
     //========================================callRecordData=======================================
     @Override
-    public void onInCallRecord(String callName,String callNumber){
-        super.onInCallRecord(callName,callNumber);
+    public void onInCallRecord(String callName, String callNumber) {
+        super.onInCallRecord(callName, callNumber);
 
-        callRecordList.add(0,new TWRecorder(callName,callNumber,RECORD_TYPE_IN));
-        callRecordAdapter.notifyDataSetChanged();
+//        callRecordList.add(0, new TWRecorder(callName, callNumber, RECORD_TYPE_IN));
+//        callRecordAdapter.notifyDataSetChanged();
     }
 
     @Override
-    public void onOutCallRecord(String callName,String callNumber){
-        super.onOutCallRecord(callName,callNumber);
-        callRecordList.add(0,new TWRecorder(callName,callNumber,RECORD_TYPE_OUT));
-        callRecordAdapter.notifyDataSetChanged();
+    public void onOutCallRecord(String callName, String callNumber) {
+        super.onOutCallRecord(callName, callNumber);
+//        callRecordList.add(0, new TWRecorder(callName, callNumber, RECORD_TYPE_OUT));
+//        callRecordAdapter.notifyDataSetChanged();
     }
 
     @Override
-    public void onMissCallRecord(String callName,String callNumber){
-        super.onMissCallRecord(callName,callNumber);
-        callRecordList.add(0,new TWRecorder(callName,callNumber,RECORD_TYPE_MISS));
-        callRecordAdapter.notifyDataSetChanged();
+    public void onMissCallRecord(String callName, String callNumber) {
+        super.onMissCallRecord(callName, callNumber);
+//        callRecordList.add(0, new TWRecorder(callName, callNumber, RECORD_TYPE_MISS));
+//        callRecordAdapter.notifyDataSetChanged();
     }
 
-    public void resetState(){
+    public void resetState() {
 //        changeTab(TAB1);
-        if(rl_search!=null) {
+        if (rl_search != null) {
             if (rl_search.getVisibility() == View.VISIBLE) {
                 hideTrEdit();
                 iv_search_pb.setImageResource(R.drawable.ic_search);

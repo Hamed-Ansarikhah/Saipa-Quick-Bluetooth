@@ -20,6 +20,7 @@ import com.eckom.xtlibrary.twproject.bt.service.BTMusicService;
 import com.eckom.xtlibrary.twproject.bt.service.BTMusicService.IMusicService;
 import com.eckom.xtlibrary.twproject.utils.DeviceUtils;
 import com.tw.bt.receivers.MediaStateReceiver;
+import com.tw.bt.utils.BroadcastUtils;
 import com.tw.bt.voice.AIOSBroadcastHelper;
 import com.tw.bt.voice.AIOSReceiveManager;
 import com.tw.bt.voice.AIOSReceiveManager.IAIOSReceive;
@@ -137,11 +138,14 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
     @Override
     public void requestConnectState(){
         if(commonData.mCurrentHFP == CommonData.CONNECT_STATE_CONNECT){
-//            Log.i("hamedBT","Connected");
-            AIOSBroadcastHelper.notifyBTConnect(this);
+            Log.i("hamedBTTT","Connected");
+//            AIOSBroadcastHelper.notifyBTConnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,true);
         }else {
-//            Log.i("hamedBT","DisConnected");
-            AIOSBroadcastHelper.notifyBTDisconnect(this);
+            Log.i("hamedBTTT","DisConnected");
+//            AIOSBroadcastHelper.notifyBTDisconnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,false);
+
         }
     }
 
@@ -232,14 +236,20 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
             }
 
 //            sendStatusBroadcast(1);
-            Log.i("RAYANBT","1");
+//            AIOSBroadcastHelper.notifyBTConnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,true);
+
+            Log.i("RAYANBT","11111111111111111111");
         }else{
             musicService.stopData();
             musicService.stopControl();
             commonData.playState = false;
 
 //            sendStatusBroadcast(0);
-            Log.i("RAYANBT","0");
+//            AIOSBroadcastHelper.notifyBTDisconnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,false);
+
+            Log.i("RAYANBT","000000000000000000000");
 
         }
         Log.d(TAG,"onDeviceHFP: "+commonData.mCurrentHFP);

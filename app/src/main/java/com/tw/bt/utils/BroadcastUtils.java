@@ -3,6 +3,7 @@ package com.tw.bt.utils;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 
 public class BroadcastUtils {
 
@@ -24,6 +25,27 @@ public class BroadcastUtils {
         mIntent.putExtra("isPlaying", isPlaying);
         mIntent.putExtra("media_type", "BLUETOOTH");
         ctx.sendBroadcast(mIntent);
+    }
+
+    public static void sendConnectionStateBroadcast(Context ctx, boolean connected) {
+        if (ctx == null)
+            return;
+        final Intent intent=new Intent();
+        if(connected){
+            Log.i("RAYANBT","service 11111111111111111111");
+            intent.setAction("com.android.bt.connected");
+            intent.setComponent(
+                    new ComponentName("com.rayan.rayanquickbase3","com.rayan.rayanquickbase3.receivers.BtReceiverConnected"));
+        }else{
+            Log.i("RAYANBT","service 00000000000000000000");
+            intent.setAction("com.android.bt.disconnected");
+            intent.setComponent(
+                    new ComponentName("com.rayan.rayanquickbase3","com.rayan.rayanquickbase3.receivers.BtReceiverDisconnected"));
+        }
+        intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
+
+
+        ctx.sendBroadcast(intent);
     }
 
 
