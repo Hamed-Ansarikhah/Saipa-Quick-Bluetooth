@@ -13,10 +13,12 @@ public class AIOSBroadcastHelper {
     private static final String TAG = "AIOSBroadcastHelper";
 
     public static void notifyBTConnect(Context context) {
+        Log.i("RAYANBTTTTT","cccccccccccccccccccccccccccccc1");
         context.sendBroadcast(new Intent(AIOSConstants.SendAction.AIOS_BTSTATE_CONNECTED));
     }
 
     public static void notifyBTDisconnect(Context context) {
+        Log.i("RAYANBTTTTT","dddddddddddddddddddddddddddddd1");
         context.sendBroadcast(new Intent(AIOSConstants.SendAction.AIOS_BTSTATE_DISCONNECTED));
     }
 

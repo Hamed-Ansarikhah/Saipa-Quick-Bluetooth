@@ -252,6 +252,12 @@ public class DialFragment2 extends BaseBTFragment implements OnClickListener, Vi
                 }
                 break;
             }
+            case R.id.btn_dialer_remove:{
+
+                    tv_call_number.setText("");
+
+                break;
+            }
             case R.id.btn_dialer_setting:{
                 Log.v("hamed","btn_dialer_setting clicked");
 //                ATBluetoothActivity.rbPair.callOnClick();
@@ -442,6 +448,7 @@ public class DialFragment2 extends BaseBTFragment implements OnClickListener, Vi
                 BroadcastUtils.sendStatusBarBroadcast(mContext ,"",0);
                 iv_delete.setVisibility(View.VISIBLE);
                 btSpeech = false;
+                setButtonsEnabled(true);
                 break;
             }
             case CommonData.CALL_STATE_INCOMING:{
@@ -460,6 +467,8 @@ public class DialFragment2 extends BaseBTFragment implements OnClickListener, Vi
                 BroadcastUtils.sendStatusBarBroadcast(mContext ,"",1);
                 iv_delete.setVisibility(View.VISIBLE);
                 btSpeech = false;
+                setButtonsEnabled(false);
+
                 break;
             }
             case CommonData.CALL_STATE_CALLING:{
@@ -475,6 +484,8 @@ public class DialFragment2 extends BaseBTFragment implements OnClickListener, Vi
                 btn_dialer_switch_audio_output.setVisibility(View.VISIBLE);
                 BroadcastUtils.sendStatusBarBroadcast(mContext ,"",1);
                 iv_delete.setVisibility(View.VISIBLE);
+                setButtonsEnabled(false);
+
                 break;
             }
             case CommonData.CALL_STATE_DIALING1:
@@ -495,10 +506,20 @@ public class DialFragment2 extends BaseBTFragment implements OnClickListener, Vi
                 BroadcastUtils.sendStatusBarBroadcast(mContext ,"",1);
                 iv_delete.setVisibility(View.VISIBLE);
                 btSpeech = false;
+
+                setButtonsEnabled(false);
+
                 break;
             }
 
         }
+    }
+
+    private void setButtonsEnabled(boolean enabled) {
+        btn_dialer_remove.setEnabled(enabled);
+        btn_dialer_dial.setEnabled(enabled);
+        btn_dialer_music.setEnabled(enabled);
+        btn_dialer_setting.setEnabled(enabled);
     }
 
     @Override

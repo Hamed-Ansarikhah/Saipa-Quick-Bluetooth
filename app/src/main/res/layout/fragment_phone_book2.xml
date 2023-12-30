@@ -188,7 +188,7 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_contact"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="500.dp"
                 android:layout_below="@+id/tab_container"
                 android:layout_toRightOf="@+id/view_letter_index"
                 android:paddingTop="@dimen/tw_dp_h8"

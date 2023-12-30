@@ -1,8 +1,6 @@
 package com.tw.bt;
 
-import android.content.BroadcastReceiver;
 import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
@@ -15,11 +13,14 @@ import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
+import com.eckom.xtlibrary.twproject.bt.bean.TWDevice;
 import com.eckom.xtlibrary.twproject.bt.btUtils.CommonData;
 import com.eckom.xtlibrary.twproject.bt.model.BTModel;
 import com.eckom.xtlibrary.twproject.bt.service.BTMusicService;
 import com.eckom.xtlibrary.twproject.bt.service.BTMusicService.IMusicService;
 import com.eckom.xtlibrary.twproject.utils.DeviceUtils;
+import com.tw.bt.receivers.MediaStateReceiver;
+import com.tw.bt.utils.BroadcastUtils;
 import com.tw.bt.voice.AIOSBroadcastHelper;
 import com.tw.bt.voice.AIOSReceiveManager;
 import com.tw.bt.voice.AIOSReceiveManager.IAIOSReceive;
@@ -32,11 +33,12 @@ import com.tw.bt.widget.CallingView;
 import com.tw.bt.widget.IncomingView;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 
 public class ATBluetoothService extends BaseBTService implements IMusicService, IBroadcast, IAIOSReceive{
 
     public static final String TAG = "hamedBT";
+
+    public static ATBluetoothService atBluetoothService ;
 
     private BTMusicService musicService;
 
@@ -48,31 +50,7 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
 
     public boolean dial_ui = false;// 是否处在拨号界面
 
-    /**
-     * Watches soundMix Broadcasts to pause or resume music
-    * */
-    private BroadcastReceiver soundMixBroadcast = new BroadcastReceiver() {
-        private int mode = -1;
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            if(intent.getAction().equals("com.rayan.intent.action.DO_MUTE"))
-                mode = 1;
-            else if (intent.getAction().equals("com.rayan.intent.action.DO_UNMUTE"))
-                mode = 2;
-            else
-                mode = -1;
-            Log.i(TAG, "time : " + Calendar.getInstance().getTime() + "soundMixReceiver : " + mode + " action = " + intent.getAction());
-            switch (mode) {
-                case 1 :
-                    mPresenter.musicPlayPause();
-                    break;
-                case 2 :
-                    mPresenter.playPauseMusic();
-                    break;
-                default:{}
-            }
-        }
-    };
+    MediaStateReceiver mediaStateReceiver ;
 
     @Override
     public String initDefaultDeviceName(){
@@ -85,6 +63,7 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
         }
     }
 
+
     @Override
     public String initDefaultDevicePin(){
         String systemVersion = DeviceUtils.getSystemVersion();
@@ -94,6 +73,10 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
                 return getResources().getString(R.string.default_device_pin);
             }
         }
+    }
+
+    public static ATBluetoothService getInstance(){
+        return atBluetoothService ;
     }
 
     @Override
@@ -108,25 +91,26 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
         // 蓝牙音乐数据和控制相关的服务
         musicService = new BTMusicService(this);
 
+        atBluetoothService = this ;
+
         // 广播发送和接收处理
         broadcastManager = new BroadcastManager(this,this);
         aiosReceiveManager = new AIOSReceiveManager(this,this);
         // 来电、通话悬浮框
         incomingView = new IncomingView(this,mPresenter);
         callingView = new CallingView(this,mPresenter);
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction("com.rayan.intent.action.DO_MUTE");
-        intentFilter.addAction("com.rayan.intent.action.DO_UNMUTE");
-        registerReceiver(soundMixBroadcast , intentFilter);
 
         mPresenter.getConnectState();//获取连接状态
         mPresenter.getDeviceInfo();//获取设备名称和密码
         mPresenter.querySource();//获取当前声音源
 
-
+        mediaStateReceiver = new MediaStateReceiver();
+        registerReceiver(mediaStateReceiver,new IntentFilter("hosh_afzar.ACTION.MEDIA_STATE"));
 
         Log.d(TAG,"onCreate: ");
     }
+
+
 
     @Override
     public IBinder onBind(Intent intent){
@@ -154,11 +138,14 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
     @Override
     public void requestConnectState(){
         if(commonData.mCurrentHFP == CommonData.CONNECT_STATE_CONNECT){
-//            Log.i("hamedBT","Connected");
-            AIOSBroadcastHelper.notifyBTConnect(this);
+            Log.i("hamedBTTT","Connected");
+//            AIOSBroadcastHelper.notifyBTConnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,true);
         }else {
-//            Log.i("hamedBT","DisConnected");
-            AIOSBroadcastHelper.notifyBTDisconnect(this);
+            Log.i("hamedBTTT","DisConnected");
+//            AIOSBroadcastHelper.notifyBTDisconnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,false);
+
         }
     }
 
@@ -249,14 +236,20 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
             }
 
 //            sendStatusBroadcast(1);
-            Log.i("RAYANBT","1");
+//            AIOSBroadcastHelper.notifyBTConnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,true);
+
+            Log.i("RAYANBT","11111111111111111111");
         }else{
             musicService.stopData();
             musicService.stopControl();
             commonData.playState = false;
 
 //            sendStatusBroadcast(0);
-            Log.i("RAYANBT","0");
+//            AIOSBroadcastHelper.notifyBTDisconnect(this);
+            BroadcastUtils.sendConnectionStateBroadcast(this,false);
+
+            Log.i("RAYANBT","000000000000000000000");
 
         }
         Log.d(TAG,"onDeviceHFP: "+commonData.mCurrentHFP);
@@ -397,17 +390,13 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
         if(aiosReceiveManager != null){
             aiosReceiveManager.unRegister();
         }
-
-        if(soundMixBroadcast !=null)
-            unregisterReceiver(soundMixBroadcast);
-
         Log.d(TAG,"onDestroy: ");
         incomingView.hide();
         incomingView = null;
         callingView.hide();
         callingView = null;
 
-
+        unregisterReceiver(mediaStateReceiver);
     }
 
     /**
@@ -543,6 +532,26 @@ public class ATBluetoothService extends BaseBTService implements IMusicService, 
                 }
             });
         }
+    }
+
+
+
+    public void clearCash(){
+        mPresenter.disconnectDevice();
+
+        mPresenter.deleteContact();
+        mPresenter.deleteCallRecord();
+        mPresenter.deleteCallRecord();
+
+
+        ArrayList<TWDevice> pairDevices = new ArrayList<>(commonData.pairList);//
+        mPresenter.deletePairDevice(pairDevices);
+        commonData.pairList.clear();
+        commonData.collectDataList.clear();
+        commonData.phoneBookList.clear();
+        commonData.inCallRecordList.clear();
+        commonData.outCallRecordList.clear();
+        commonData.missCallRecordList.clear();
     }
 
 

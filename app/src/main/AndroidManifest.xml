@@ -21,7 +21,7 @@
         android:label="@string/app_name"
         android:persistent="true"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme"
+        android:theme="@style/Base.Theme.Transparent"
         tools:ignore="GoogleAppIndexingWarning"
         >
 
@@ -33,6 +33,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:launchMode="singleTask"
+            android:theme="@style/TransparentCompat"
             android:windowSoftInputMode="adjustPan"
             >
             <intent-filter>
@@ -77,6 +78,16 @@
                 <action android:name="com.rayan.statustrigger" />
             </intent-filter>
         </receiver>
+
+        <receiver android:name=".receivers.ClearCashReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.rayan.clearcash" />
+            </intent-filter>
+        </receiver>
+
+
     </application>
 
 </manifest>

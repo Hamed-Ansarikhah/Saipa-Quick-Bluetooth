@@ -1,17 +1,24 @@
 package com.tw.bt.fragment;
 
+import android.content.ComponentName;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.tw.john.TWUtil;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.eckom.xtlibrary.twproject.bt.btUtils.CommonData;
+import com.eckom.xtlibrary.twproject.bt.btUtils.TWAT;
+import com.eckom.xtlibrary.twproject.bt.model.BTModel;
 import com.eckom.xtlibrary.twproject.fragment.BaseBTFragment;
+import com.tw.bt.ATBluetoothActivity;
 import com.tw.bt.R;
 import com.tw.bt.utils.BroadcastUtils;
 import com.tw.bt.utils.LogUtil;
@@ -30,6 +37,9 @@ public class A2dpFragment extends BaseBTFragment implements OnClickListener{
     private ImageView iv_pp;
     private ImageView iv_next;
     private ImageView iv_stp;
+    private Button btn_eq;
+
+
 
     @Override
     public View onCreateView(LayoutInflater inflater,ViewGroup container,Bundle savedInstanceState){
@@ -45,7 +55,10 @@ public class A2dpFragment extends BaseBTFragment implements OnClickListener{
             // 因为这两个方法都会在进入蓝牙界面的时候被调用，导致不在蓝牙音乐界面却抢源
             mPresenter.requestSource();
         }
+
     }
+
+
 
     @Override
     public String initFragmentTag(){
@@ -62,11 +75,13 @@ public class A2dpFragment extends BaseBTFragment implements OnClickListener{
         iv_pp = (ImageView) v.findViewById(R.id.iv_pp);
         iv_next = (ImageView) v.findViewById(R.id.iv_next);
         iv_stp = (ImageView) v.findViewById(R.id.iv_stp);
+        btn_eq = v.findViewById(R.id.btn_eq);
 
         iv_prev.setOnClickListener(this);
         iv_pp.setOnClickListener(this);
         iv_next.setOnClickListener(this);
         iv_stp.setOnClickListener(this);
+        btn_eq.setOnClickListener(this);
     }
 
     @Override
@@ -90,6 +105,10 @@ public class A2dpFragment extends BaseBTFragment implements OnClickListener{
                 mPresenter.playPauseMusic();
                 break;
             }
+            case R.id.btn_eq:{
+                startAct( "com.rayan.qucikeq" , "EQActivity" , true);
+                break;
+            }
         }
     }
 
@@ -98,6 +117,8 @@ public class A2dpFragment extends BaseBTFragment implements OnClickListener{
         super.onResume();
 
         setSongArtistText();
+
+        BroadcastUtils.sendMediaStateBroadcast(mContext,true);
     }
 
 
@@ -180,6 +201,31 @@ public class A2dpFragment extends BaseBTFragment implements OnClickListener{
 //           tv_album.setText(R.string.unknown);
         }
     }
+
+    private void startAct(String  packageName, String actName , boolean mode) {
+        try {
+            Intent mIntent = new Intent();
+            if (mIntent != null) {
+                mIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                mIntent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                mIntent.putExtra("eq", mode);
+                mIntent.setComponent(new ComponentName(packageName, packageName + "." + actName));
+                startActivity(mIntent);
+            } else {
+//				Toast.makeText(requireContext(), R.string.error, Toast.LENGTH_LONG).show();
+            }
+        } catch (Exception e) {
+            Log.i("hhhhhhhhh",e.getMessage());
+//			Toast.makeText(requireContext(), R.string.error, Toast.LENGTH_LONG).show();
+        }
+    }
+
+
+    public static final int REQUEST_SOURCE2 = 0xff10;
+    public static final int REQUEST_SOURCE = 0xff10;
+    public static final int REQUEST_BRAKE = 0x0205;
+
+
 
 
 }

@@ -80,11 +80,14 @@
                     android:id="@+id/iv_delete"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/arrow_delete"
+                    android:layout_marginStart="@dimen/fragment_dial2_margin"
+                    android:layout_marginTop="@dimen/fragment_dial2_margin"
+                    android:layout_marginEnd="@dimen/fragment_dial2_margin"
+                    android:layout_marginBottom="@dimen/fragment_dial2_margin"
+                    android:background="@drawable/selector_btn_dial_numbers"
                     android:padding="20dp"
-                    android:layout_margin="@dimen/fragment_dial2_margin"
-                    android:background="@drawable/selector_btn_dial_numbers"/>
+                    android:scaleType="centerInside"
+                    android:src="@drawable/arrow_delete" />
 
 
             </RelativeLayout>

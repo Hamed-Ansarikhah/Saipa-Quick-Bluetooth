@@ -63,7 +63,7 @@ public class CallRecordAdapter2 extends RecyclerView.Adapter<CallRecordAdapter2.
 
     @Override
     public CallRecordersViewHolder onCreateViewHolder(ViewGroup parent,int viewType){
-        return new CallRecordersViewHolder(LayoutInflater.from(mContext).inflate(R.layout.item_call_records2,parent,
+        return new CallRecordersViewHolder(LayoutInflater.from(mContext).inflate(R.layout.item_call_records2, parent,
                 false));
     }
 
@@ -144,7 +144,7 @@ public class CallRecordAdapter2 extends RecyclerView.Adapter<CallRecordAdapter2.
         return dataList.size();
     }
 
-    class CallRecordersViewHolder extends RecyclerView.ViewHolder{
+    static class CallRecordersViewHolder extends RecyclerView.ViewHolder{
         private ImageView iv_record_type;
         private TextView tv_record_name;
 //        private TextView tv_record_date;
